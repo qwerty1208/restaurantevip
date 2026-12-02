@@ -1,0 +1,52 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import campo, cabecera %}
+{% set seccion = "menu" %}
+{% set editando = platillo and platillo.id_platillo %}
+{% block titulo %}{{ "Editar platillo" if editando else "Nuevo platillo" }}{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Editar platillo" if editando else "Nuevo platillo", "Lo que captures aparecerá en la carta pública.", "Cocina") }}
+
+<section class="body-tarjeta">
+    <form method="post" action="{{ '/panel/menu/%d/editar' % platillo.id_platillo if editando else '/panel/menu/nuevo' }}" class="body-formulario">
+        <div class="body-fila-campos">
+            {{ campo("nombre_platillo", "Nombre", valor=platillo.nombre_platillo if platillo else "", maxlength=120) }}
+            {{ campo("precio", "Precio (MXN)", "number", platillo.precio if platillo else "", min="0.01", step="0.01") }}
+            <div class="body-campo-entrada">
+                <label for="id_categoria">Categoría</label>
+                <select id="id_categoria" name="id_categoria" required>
+                    <option value="">Selecciona…</option>
+                    {% for c in categorias %}<option value="{{ c.id_categoria }}"{% if platillo and platillo.id_categoria|string == c.id_categoria|string %} selected{% endif %}>{{ c.nombre_categoria }}</option>{% endfor %}
+                </select>
+            </div>
+            {{ campo("calorias", "Calorías (kcal)", "number", platillo.calorias if platillo else "", requerido=false, min=0, max=5000) }}
+        </div>
+
+        <div class="body-campo-entrada">
+            <label for="descripcion">Descripción <span class="body-texto-mutado">(opcional)</span></label>
+            <textarea id="descripcion" name="descripcion" rows="2" maxlength="1000">{{ platillo.descripcion if platillo and platillo.descripcion else "" }}</textarea>
+        </div>
+        <div class="body-fila-campos">
+            <div class="body-campo-entrada">
+                <label for="ingredientes">Ingredientes <span class="body-texto-mutado">(separados por comas)</span></label>
+                <textarea id="ingredientes" name="ingredientes" rows="2" maxlength="1000">{{ platillo.ingredientes if platillo and platillo.ingredientes else "" }}</textarea>
+            </div>
+            <div class="body-campo-entrada">
+                <label for="alergenos">Alérgenos <span class="body-texto-mutado">(ej. Gluten, Lácteos)</span></label>
+                <textarea id="alergenos" name="alergenos" rows="2" maxlength="1000">{{ platillo.alergenos if platillo and platillo.alergenos else "" }}</textarea>
+            </div>
+        </div>
+        {{ campo("imagen_url", "Imagen", "text", platillo.imagen_url if platillo else "", requerido=false, placeholder="https://… o /static/img/mi-platillo.jpg") }}
+
+        <div class="body-acciones">
+            <label class="casilla"><input type="checkbox" name="disponible"{% if not platillo or platillo.disponible %} checked{% endif %}> Disponible en el menú</label>
+            <label class="casilla"><input type="checkbox" name="destacado"{% if platillo and platillo.destacado %} checked{% endif %}> Destacar en la portada</label>
+        </div>
+
+        <div class="body-acciones">
+            <boton-reutilizable texto="{{ 'Guardar cambios' if editando else 'Agregar al menú' }}"></boton-reutilizable>
+            <boton-reutilizable texto="Cancelar" tipo="secundario" enlace="/panel/menu"></boton-reutilizable>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Carta{% endblock %}
+
+{% block contenido %}
+{% if mesa_qr is defined and mesa_qr %}<div class="aviso-mesa-qr" style="padding:1rem 1.2rem;margin:1rem 0;border:1px solid #c59b5b;border-radius:14px;background:rgba(197,155,91,.12)"><strong>Estás ordenando desde {{ mesa_nombre }}</strong><p>Tu pedido quedará asociado a esta mesa. Inicia sesión para confirmarlo.</p></div>{% endif %}
+<header class="seccion__encabezado">
+    <p class="etiqueta">Nuestra carta</p>
+    <h1>Carta completa</h1>
+    <p>Entradas, platos fuertes, mariscos, pastas, postres y bebidas preparados al momento.</p>
+</header>
+
+<div class="menu-herramientas">
+    <div id="filtros-menu" class="body-chips" role="group" aria-label="Categorías"></div>
+    <input id="buscar-platillo" type="search" placeholder="Buscar platillo o ingrediente…" aria-label="Buscar platillo">
+</div>
+<p id="conteo-menu" class="body-texto-mutado menu-conteo" aria-live="polite"></p>
+<div id="contenedor-platillos" class="body-rejilla-platillos" data-filtros></div>
+
+<p class="body-pie-formulario body-texto-mutado">Pasa el cursor sobre un platillo para ver ingredientes y alérgenos.</p>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera, filtros, OPCIONES_MEMBRESIA %}
+{% set seccion = "clientes" %}
+{% block titulo %}Clientes{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Clientes", "Directorio de clientes y estado de su membresía.") }}
+
+<div class="body-rejilla">
+    {{ stat("Total", contadores.total) }}
+    {{ stat("Activas", contadores.activas, "exito") }}
+    {{ stat("Por vencer", contadores.por_vencer, "aviso") }}
+    {{ stat("Vencidas", contadores.vencidas, "peligro") }}
+</div>
+
+<section class="body-tarjeta">
+    {{ filtros("/panel/clientes", buscar, estado, OPCIONES_MEMBRESIA) }}
+    {% if clientes %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Cliente</th><th>Correo</th><th>Nivel</th><th>Visitas</th><th>Vence</th><th>Estado</th></tr></thead>
+        <tbody>{% for c in clientes %}
+            <tr>
+                <td><a href="/panel/clientes/{{ c.id_cliente }}">{{ c.nombre_completo }}</a></td>
+                <td>{{ c.correo_electronico }}</td><td>{{ c.nombre_nivel or "—" }}</td><td>{{ c.visitas }}</td>
+                <td>{{ c.membresia_fin|fecha }}</td><td>{{ insignia(c.estado) }}</td>
+            </tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">No se encontraron clientes.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera %}
+{% set seccion = "inicio" %}
+{% block titulo %}Panel{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Panel de control", "Resumen del restaurante y su programa de lealtad.") }}
+
+<div class="body-rejilla">
+    {{ stat("Clientes", clientes.total) }}
+    {{ stat("Clientes VIP", clientes.vip, "info") }}
+    {{ stat("Reservaciones pendientes", reservas.pendiente, "aviso") }}
+    {{ stat("Reservaciones hoy", reservas_hoy|length, "exito") }}
+    {{ stat("Membresías por vencer", clientes.por_vencer, "aviso") }}
+    {{ stat("Membresías vencidas", clientes.vencidas, "peligro") }}
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Reservaciones de hoy</h2>
+        {% if reservas_hoy %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Hora</th><th>Cliente</th><th>Personas</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in reservas_hoy %}
+                <tr><td>{{ r.hora|hora }}</td><td>{{ r.cliente }}</td><td>{{ r.comensales }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">No hay reservaciones para hoy.</p>{% endif %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Últimas reservaciones</h2>
+        {% if recientes %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Cliente</th><th>Fecha</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in recientes %}
+                <tr><td>{{ r.cliente }}</td><td>{{ r.fecha|fecha }} {{ r.hora|hora }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Todavía no hay reservaciones.</p>{% endif %}
+        <p class="body-pie-formulario"><a href="/panel/reservaciones">Ver todas</a></p>
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Membresías que vencen en 7 días</h2>
+        {% for c in por_vencer %}
+        <p><a href="/panel/clientes/{{ c.id_cliente }}">{{ c.nombre_completo }}</a> <span class="body-texto-mutado">· vence {{ c.membresia_fin|fecha }} ({{ c.dias }} d)</span></p>
+        {% else %}<p class="body-vacio">Ninguna por ahora.</p>{% endfor %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Clientes con más visitas</h2>
+        {% for c in top %}
+        <p><a href="/panel/clientes/{{ c.id_cliente }}">{{ c.nombre_completo }}</a> <span class="body-texto-mutado">· {{ c.visitas }} visitas · {{ c.nombre_nivel or "Sin nivel" }}</span></p>
+        {% else %}<p class="body-vacio">Sin clientes registrados.</p>{% endfor %}
+    </section>
+</div>
+
+<section class="body-tarjeta">
+    <h2>Últimos movimientos</h2>
+    {% for b in bitacora %}
+    <p>{{ b.fecha|fecha_hora }} · <strong>{{ b.accion }}</strong> <span class="body-texto-mutado">— {{ b.detalle }}</span></p>
+    {% else %}<p class="body-vacio">Sin movimientos registrados.</p>{% endfor %}
+</section>
+{% endblock %}

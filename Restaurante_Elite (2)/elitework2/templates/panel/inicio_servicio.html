@@ -1,0 +1,44 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera, accion %}
+{% set seccion = "inicio" %}
+{% block titulo %}Servicio{% endblock %}
+
+{% block contenido %}
+{% call cabecera("Servicio", "Reservaciones de hoy y las que esperan confirmación.", "Mesero") %}
+    <boton-reutilizable texto="Todas las reservaciones" enlace="/panel/reservaciones"></boton-reutilizable>
+{% endcall %}
+
+<div class="body-rejilla">
+    {{ stat("Reservaciones hoy", reservas_hoy|length, "info") }}
+    {{ stat("Por confirmar", conteo.pendiente, "aviso") }}
+    {{ stat("Confirmadas", conteo.confirmada, "exito") }}
+    {{ stat("Completadas", conteo.completada) }}
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Hoy</h2>
+        {% if reservas_hoy %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Hora</th><th>Cliente</th><th>Personas</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in reservas_hoy %}
+                <tr><td><strong>{{ r.hora|hora }}</strong></td><td>{{ r.cliente }}</td><td>{{ r.comensales }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">No hay reservaciones para hoy.</p>{% endif %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Por confirmar</h2>
+        {% for r in pendientes %}
+        <div class="reserva-fila">
+            <div><strong>{{ r.cliente }}</strong><br><span class="body-texto-mutado">{{ r.fecha|fecha }} · {{ r.hora|hora }} · {{ r.comensales }} pers.</span></div>
+            <div class="body-acciones">
+                {{ accion("/panel/reservaciones/%d/confirmar" % r.id_reserva, "Confirmar", "exito") }}
+                {{ accion("/panel/reservaciones/%d/cancelar" % r.id_reserva, "Cancelar", "peligro", "¿Cancelar esta reservación?") }}
+            </div>
+        </div>
+        {% else %}<p class="body-vacio">Todo al día: no hay reservaciones pendientes.</p>{% endfor %}
+    </section>
+</div>
+{% endblock %}

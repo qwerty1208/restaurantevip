@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block titulo %}Experiencia gastronómica{% endblock %}
+{% block contenido %}
+{% set hay_usuario = usuario is defined and usuario %}
+{% set rol = usuario.nombre_rol if hay_usuario and usuario.nombre_rol is defined else "invitado" %}
+
+<section class="elite-hero">
+  {% if rol == "invitado" %}
+    <span class="sr-only">Bienvenido a {{ marca }}</span>
+  {% elif usuario.nombre_completo is defined %}
+    <span class="sr-only">Bienvenido, {{ usuario.nombre_completo.split()[0] }} 👋</span>
+  {% endif %}
+
+  <div class="elite-hero__contenido">
+    <div class="elite-kicker"><span></span> Cocina de autor · Ciudad de México</div>
+
+    {% if rol != "invitado" and usuario.nombre_completo is defined %}
+      <h1>Bienvenido, <em>{{ usuario.nombre_completo.split()[0] }} 👋</em></h1>
+    {% else %}
+      <h1>El arte de<br>comer <em>bien.</em></h1>
+    {% endif %}
+
+    <p class="elite-hero__texto">Sabores que cuentan historias. Ingredientes excepcionales, fuego, técnica y una hospitalidad que convierte cada mesa en un recuerdo.</p>
+
+    <div class="elite-hero__acciones">
+      {% if rol != "invitado" and rol != "cliente" %}
+        <boton-reutilizable texto="Ir al panel" enlace="/panel"></boton-reutilizable>
+        <boton-reutilizable texto="Ver menú" tipo="secundario" enlace="/menu"></boton-reutilizable>
+      {% elif rol == "cliente" %}
+        <boton-reutilizable texto="Reservar una mesa" enlace="/reservaciones/nueva"></boton-reutilizable>
+        <boton-reutilizable texto="Mi cuenta" tipo="secundario" enlace="/mi-cuenta"></boton-reutilizable>
+      {% else %}
+        <boton-reutilizable texto="Reservar una mesa" enlace="/registro"></boton-reutilizable>
+        <boton-reutilizable texto="Iniciar sesión" tipo="secundario" enlace="/login"></boton-reutilizable>
+      {% endif %}
+    </div>
+
+    <div class="elite-hero__datos">
+      <div><strong>25+</strong><span>Platillos de autor</span></div>
+      <div><strong>5★</strong><span>Experiencia memorable</span></div>
+      <div><strong>100%</strong><span>Ingredientes frescos</span></div>
+    </div>
+  </div>
+
+  <div class="elite-hero__visual">
+    <img
+      src="/static/img/hero.jpg"
+      alt="Ambiente de {{ marca }}"
+      onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = '/static/img/galeria-1.jpg'; }"
+    >
+    <div class="elite-hero__sello"><span>RESTAURANTE</span><strong>ÉLITE</strong><span>EST. · 2024</span></div>
+    <div class="elite-hero__caption"><span>01 — EXPERIENCIA</span><span>Una mesa, mil momentos.</span></div>
+  </div>
+</section>
+
+<div class="elite-cinta">
+  <span>✦ COCINA DE AUTOR</span>
+  <span>✦ INGREDIENTES DE TEMPORADA</span>
+  <span>✦ EXPERIENCIA ÉLITE</span>
+  <span>✦ COCINA DE AUTOR</span>
+</div>
+
+<section class="seccion elite-menu" id="menu">
+  <header class="seccion__encabezado">
+    <p class="etiqueta">Selección del chef</p>
+    <h2>Favoritos de la casa</h2>
+    <p>Una selección de sabores, texturas y aromas para descubrir nuestra cocina.</p>
+  </header>
+  <div id="contenedor-platillos" class="body-rejilla-platillos" data-destacados data-limite="6"></div>
+  <p class="seccion__pie">
+    <boton-reutilizable texto="Explorar menú completo" enlace="/menu"></boton-reutilizable>
+  </p>
+</section>
+
+<section class="elite-about" id="filosofia">
+  <div class="elite-about__foto">
+    <img
+      src="/static/img/cocina.jpg"
+      alt="Cocina y visión de {{ marca }}"
+      loading="lazy"
+      onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = '/static/img/hero.jpg'; }"
+    >
+  </div>
+  <div class="elite-about__contenido">
+    <p class="etiqueta">Nuestra filosofía y visión</p>
+    <h2>Tradición y <em>vanguardia</em> en cada plato</h2>
+    <p>Cada creación nace del respeto al producto, de técnicas precisas y de la pasión por sorprender a quienes se sientan a nuestra mesa.</p>
+    <p>Nuestra visión es consolidar una experiencia gastronómica donde la calidez del servicio, el origen de los ingredientes y el ritmo de la mesa permanezcan en la memoria de cada visitante.</p>
+    <div class="elite-about__firma">{{ marca }} <span>Cocina de autor con alma</span></div>
+  </div>
+</section>
+
+<section class="elite-experiencia-extra" id="experiencia">
+  <div class="elite-experiencia-extra__copy">
+    <p class="etiqueta">La diferencia Élite</p>
+    <h2>El arte de hacer sentir <em>especial</em> cada visita</h2>
+    <p>Más allá del plato, cuidamos la atmósfera, el ritmo de la mesa y cada detalle que convierte una comida en una memoria duradera.</p>
+    {% if rol != "invitado" and rol != "cliente" %}
+      <a class="elite-link-lujo" href="/panel">Ir al panel →</a>
+    {% elif rol == "cliente" %}
+      <a class="elite-link-lujo" href="/reservaciones/nueva">Solicitar mesa →</a>
+    {% else %}
+      <a class="elite-link-lujo" href="/registro">Solicitar mesa →</a>
+    {% endif %}
+  </div>
+  <div class="elite-experiencia-extra__panel">
+    <div class="elite-experiencia-extra__line"></div>
+    <div class="elite-experiencia-extra__item">
+      <span>01</span>
+      <div>
+        <strong>Atención que anticipa</strong>
+        <small>Servicio cercano, discreto y atento en cada momento.</small>
+      </div>
+    </div>
+    <div class="elite-experiencia-extra__item">
+      <span>02</span>
+      <div>
+        <strong>Ingredientes con carácter</strong>
+        <small>Selección cuidadosa y preparaciones llenas de matices.</small>
+      </div>
+    </div>
+    <div class="elite-experiencia-extra__item">
+      <span>03</span>
+      <div>
+        <strong>Ambiente que permanece</strong>
+        <small>Luz cálida, elegancia serena y mesas pensadas para conversar.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion elite-membresias" id="membresias">
+  <header class="seccion__encabezado">
+    <p class="etiqueta">Membresías</p>
+    <h2>Un mundo de beneficios</h2>
+    <p>Tu fidelidad se recompensa con privilegios exclusivos en cada visita.</p>
+  </header>
+  <div class="rejilla-3">
+    <article class="body-tarjeta elite-tier elite-tier--esencial">
+      <span class="elite-tier__numero">01</span>
+      <h3>Esencial</h3>
+      <p class="body-texto-mutado elite-tier-rango">0 – 5 visitas</p>
+      <ul class="lista-beneficios">
+        <li>Acceso al programa de puntos</li>
+        <li>Promociones de temporada</li>
+        <li>Historial de visitas</li>
+      </ul>
+      {% if rol == "cliente" %}
+        <a class="elite-tier-link" href="/mi-cuenta">Ver mi nivel →</a>
+      {% elif rol == "invitado" %}
+        <a class="elite-tier-link" href="/registro">Comenzar →</a>
+      {% endif %}
+    </article>
+
+    <article class="body-tarjeta elite-tier elite-tier--medio">
+      <span class="elite-tier__numero">02</span>
+      <h3>Frecuente</h3>
+      <p class="body-texto-mutado elite-tier-rango">6 – 15 visitas</p>
+      <ul class="lista-beneficios">
+        <li>Todo lo de Esencial</li>
+        <li>10% de descuento en tu cuenta</li>
+        <li>Prioridad en reservaciones</li>
+      </ul>
+      {% if rol == "cliente" %}
+        <a class="elite-tier-link" href="/mi-cuenta">Ver mi nivel →</a>
+      {% elif rol == "invitado" %}
+        <a class="elite-tier-link" href="/login">Subir de nivel →</a>
+      {% endif %}
+    </article>
+
+    <article class="body-tarjeta elite-tier elite-tier--vip">
+      <span class="elite-tier__numero">03</span>
+      <h3>VIP</h3>
+      <p class="body-texto-mutado elite-tier-rango">16+ visitas</p>
+      <ul class="lista-beneficios">
+        <li>Todo lo de Frecuente</li>
+        <li>20% de descuento exclusivo</li>
+        <li>Atención preferencial y sorpresas</li>
+      </ul>
+      {% if rol == "cliente" %}
+        <a class="elite-tier-link" href="/mi-cuenta">Ver mi nivel →</a>
+      {% elif rol == "invitado" %}
+        <a class="elite-tier-link" href="/login">Descubrir VIP →</a>
+      {% endif %}
+    </article>
+  </div>
+</section>
+
+<section class="seccion elite-galeria" id="galeria">
+  <header class="seccion__encabezado">
+    <p class="etiqueta">El espacio y el plato</p>
+    <h2>Momentos que se quedan</h2>
+    <p>Una mirada íntima a nuestra cocina, nuestras creaciones y el ambiente del lugar.</p>
+  </header>
+  <div class="galeria">
+    {% for i in range(1, 6) %}
+    <div class="galeria__foto">
+      <img
+        src="/static/img/galeria-{{ i }}.jpg"
+        alt="Galería {{ i }}"
+        loading="lazy"
+        onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = '/static/img/hero.jpg'; }"
+      >
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="elite-cta">
+  <p class="etiqueta">Tu mesa te espera</p>
+  <h2>Vive una noche que recordarás</h2>
+  <p>Reserva tu lugar o explora nuestra carta completa antes de tu visita.</p>
+  <div class="elite-hero__acciones" style="justify-content:center">
+    {% if rol != "invitado" and rol != "cliente" %}
+      <boton-reutilizable texto="Ir al panel" enlace="/panel"></boton-reutilizable>
+    {% elif rol == "cliente" %}
+      <boton-reutilizable texto="Reservar ahora" enlace="/reservaciones/nueva"></boton-reutilizable>
+    {% else %}
+      <boton-reutilizable texto="Crear cuenta" enlace="/registro"></boton-reutilizable>
+      <boton-reutilizable texto="Explorar menú" tipo="secundario" enlace="/menu"></boton-reutilizable>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

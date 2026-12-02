@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "componentes/macros.html" import campo %}
+{% set editando = reserva and reserva.id_reserva %}
+{% block titulo %}{{ "Editar" if editando else "Nueva" }} reservación{% endblock %}
+
+{% block contenido %}
+<section class="body-seccion-formulario body-seccion-formulario--ancha">
+    <h1>{{ "Editar reservación" if editando else "Reservar mesa" }}</h1>
+    <p class="body-texto-mutado">{{ "Solo las reservaciones pendientes pueden modificarse." if editando else "Tu reservación quedará pendiente hasta que la confirmemos." }}</p>
+    <form method="post" action="{{ '/reservaciones/%d/editar' % reserva.id_reserva if editando else '/reservaciones/nueva' }}" class="body-formulario">
+        <div class="body-fila-campos">
+            {{ campo("fecha", "Fecha", "date", reserva.fecha if reserva else "", min=hoy().isoformat()) }}
+            {{ campo("hora", "Hora", "time", reserva.hora if reserva else "") }}
+            {{ campo("comensales", "Comensales", "number", reserva.comensales if reserva else 2, min=1, max=20) }}
+        </div>
+        <div class="body-campo-entrada">
+            <label for="notas">Notas (opcional)</label>
+            <textarea id="notas" name="notas" rows="3" maxlength="500" placeholder="Alergias, celebraciones, preferencias de mesa…">{{ reserva.notas if reserva else "" }}</textarea>
+        </div>
+        <div class="body-acciones">
+            <boton-reutilizable texto="{{ 'Guardar cambios' if editando else 'Reservar' }}"></boton-reutilizable>
+            <boton-reutilizable texto="Volver" tipo="secundario" enlace="/mi-cuenta"></boton-reutilizable>
+        </div>
+    </form>
+</section>
+{% endblock %}

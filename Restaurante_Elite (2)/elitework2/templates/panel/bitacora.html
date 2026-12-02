@@ -1,0 +1,18 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import cabecera %}
+{% set seccion = "bitacora" %}
+{% block titulo %}Bitácora{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Bitácora", "Últimas 100 acciones administrativas.") }}
+<section class="body-tarjeta">
+    {% if registros %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Fecha</th><th>Administrador</th><th>Acción</th><th>Detalle</th></tr></thead>
+        <tbody>{% for b in registros %}
+            <tr><td>{{ b.fecha|fecha_hora }}</td><td>{{ b.administrador or "—" }}</td><td>{{ b.accion }}</td><td>{{ b.detalle }}</td></tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">Todavía no hay movimientos registrados.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Inicio{% endblock %} · {{ marca }}</title>
+    {% for hoja in ("base/variables", "layout/1_header", "components/2_body", "components/2_portada", "components/2_cuenta", "layout/3_footer", "components/elite_premium", "components/auth_menu_upgrade", "components/elite_system_upgrade", "components/elite_visual_master", "components/elite_vision", "components/elite_reframe", "components/elite_last_polish") %}
+    <link rel="stylesheet" href="/static/css/{{ hoja }}.css">
+    {% endfor %}
+    <link rel="stylesheet" href="/static/css/components/elite_salto_grande.css">
+    <style>
+      dialog.elite-modal {
+        border: 1px solid rgba(182, 138, 67, 0.45);
+        border-radius: 12px;
+        background: #171411;
+        color: #f4efe6;
+        max-width: 880px;
+        width: calc(100% - 2rem);
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 0;
+        margin: auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        z-index: 9999;
+      }
+      dialog.elite-modal:not([open]) { display: none; }
+      dialog.elite-modal[open] { display: block; }
+      dialog.elite-modal::backdrop {
+        background: rgba(10, 8, 6, 0.75);
+        backdrop-filter: blur(4px);
+      }
+      .elite-modal__caja { padding: 1.75rem; }
+      .elite-modal__cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 1rem;
+      }
+      .elite-modal__cabecera h2 { margin: 0.2rem 0 0; color: #f7f2e8; }
+      .elite-modal__cerrar {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #f4efe6;
+        border-radius: 50%;
+        width: 2.2rem;
+        height: 2.2rem;
+        cursor: pointer;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      /* Tarjetas enriquecidas del modal de Servicios */
+      .elite-servicio-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: linear-gradient(160deg, rgba(182, 138, 67, 0.08), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(182, 138, 67, 0.32);
+        border-radius: 10px;
+        padding: 1.25rem;
+      }
+      .elite-servicio-card__tag {
+        display: inline-block;
+        align-self: flex-start;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #e5b869;
+        background: rgba(182, 138, 67, 0.14);
+        border: 1px solid rgba(182, 138, 67, 0.35);
+        border-radius: 999px;
+        padding: 0.2rem 0.65rem;
+        margin-bottom: 0.5rem;
+      }
+      .elite-servicio-card__lista {
+        list-style: none;
+        padding: 0;
+        margin: 0.4rem 0 0.5rem;
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+        color: #cfc4b2;
+      }
+      .elite-servicio-card__lista li::before {
+        content: "✦ ";
+        color: #d6aa63;
+      }
+      .elite-servicio-card__btn {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        background: #b68a43;
+        color: #120f0c;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 0.55rem 0.9rem;
+        border-radius: 6px;
+        margin-top: auto;
+      }
+      .elite-servicio-card__btn:hover {
+        background: #cfa156;
+      }
+
+      /* Resumen y clasificación por estrellas en Opiniones */
+      .elite-resumen-estrellas {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(182, 138, 67, 0.3);
+        border-radius: 10px;
+        padding: 0.9rem 1.1rem;
+        margin-bottom: 1rem;
+      }
+      .elite-resumen-estrellas__promedio {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+      }
+      .elite-resumen-estrellas__numero {
+        font-size: 1.85rem;
+        font-weight: 700;
+        color: #e5b869;
+      }
+      .elite-resumen-estrellas__meta {
+        font-size: 0.88rem;
+        color: #dcd3c4;
+      }
+      .elite-resumen-estrellas__desglose {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        color: #cfc4b2;
+      }
+      .elite-resumen-estrellas__pill {
+        background: rgba(182, 138, 67, 0.12);
+        border: 1px solid rgba(182, 138, 67, 0.28);
+        border-radius: 999px;
+        padding: 0.25rem 0.6rem;
+      }
+      .elite-filtros-estrellas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 1rem;
+      }
+      .elite-filtro-btn {
+        background: #100e0c;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #e8dfd1;
+        border-radius: 999px;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .elite-filtro-btn.activo {
+        background: #b68a43;
+        border-color: #b68a43;
+        color: #120f0c;
+        font-weight: 700;
+      }
+
+      /* Barra para publicar opinión */
+      .elite-opinion-barra {
+        display: grid;
+        grid-template-columns: 1.1fr 0.7fr 2fr auto;
+        gap: 0.65rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(182, 138, 67, 0.35);
+        border-radius: 10px;
+        padding: 0.85rem;
+        margin-bottom: 0.5rem;
+        align-items: center;
+      }
+      .elite-opinion-barra input,
+      .elite-opinion-barra select {
+        background: #100e0c;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        color: #f4efe6;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+        width: 100%;
+      }
+      .elite-opinion-barra input:focus,
+      .elite-opinion-barra select:focus {
+        outline: none;
+        border-color: #d6aa63;
+      }
+      .elite-opinion-barra button {
+        background: #b68a43;
+        color: #120f0c;
+        border: none;
+        border-radius: 6px;
+        padding: 0.65rem 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .elite-opinion-barra button:hover:not(:disabled) {
+        background: #cfa156;
+      }
+      .elite-opinion-barra button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .elite-opinion-estado {
+        font-size: 0.85rem;
+        color: #d6aa63;
+        min-height: 1.2rem;
+        margin-bottom: 0.75rem;
+      }
+      @media (max-width: 720px) {
+        .elite-opinion-barra {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .elite-modal__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+      .elite-modal__card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(182, 138, 67, 0.25);
+        border-radius: 8px;
+        padding: 1.15rem;
+      }
+      .elite-modal__card h3,
+      .elite-servicio-card h3 { color: #d6aa63; margin: 0 0 0.5rem; font-size: 1.05rem; }
+      .elite-modal__card p,
+      .elite-servicio-card p { color: #dcd3c4; font-size: 0.94rem; line-height: 1.5; margin: 0.45rem 0 0.6rem; }
+      .elite-modal__card strong { color: #b68a43; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    {% block cabecera %}{% include "componentes/header.html" %}{% endblock %}
+    {% block cuerpo %}
+    <main class="body-contenedor-principal">
+        {% include "componentes/flash.html" %}
+        {% block contenido %}{% endblock %}
+    </main>
+    {% endblock %}
+    {% block pie %}{% include "componentes/footer.html" %}{% endblock %}
+
+    <dialog id="modal-servicios" class="elite-modal">
+        <div class="elite-modal__caja">
+            <header class="elite-modal__cabecera">
+                <div>
+                    <p class="etiqueta">Atención a medida</p>
+                    <h2>Nuestros servicios</h2>
+                </div>
+                <button type="button" class="elite-modal__cerrar" data-modal-cerrar aria-label="Cerrar">✕</button>
+            </header>
+            <div class="elite-modal__grid">
+                <article class="elite-servicio-card">
+                    <div>
+                        <span class="elite-servicio-card__tag">Eventos y mesa privada</span>
+                        <h3>Salón privado y celebraciones</h3>
+                        <p>Montaje personalizado, atención dedicada y tiempos coordinados para cenas íntimas, aniversarios o reuniones ejecutivas.</p>
+                        <ul class="elite-servicio-card__lista">
+                            <li>Coordinación de tiempos y menú</li>
+                            <li>Atención personalizada en sala</li>
+                            <li>Ambientación a medida</li>
+                        </ul>
+                    </div>
+                    <a class="elite-servicio-card__btn" href="{{ '/reservaciones/nueva' if usuario is defined and usuario else '/registro' }}">Solicitar mesa</a>
+                </article>
+
+                <article class="elite-servicio-card">
+                    <div>
+                        <span class="elite-servicio-card__tag">Cocina del chef</span>
+                        <h3>Degustación de temporada</h3>
+                        <p>Menús curados por cocina según la cosecha y pesca del día, presentados paso a paso directamente en tu mesa.</p>
+                        <ul class="elite-servicio-card__lista">
+                            <li>Ingredientes frescos de temporada</li>
+                            <li>Recorrido por tiempos de autor</li>
+                            <li>Explicación en mesa de cada plato</li>
+                        </ul>
+                    </div>
+                    <a class="elite-servicio-card__btn" href="/menu">Explorar menú</a>
+                </article>
+
+                <article class="elite-servicio-card">
+                    <div>
+                        <span class="elite-servicio-card__tag">Maridaje y barra</span>
+                        <h3>Cava y coctelería de autor</h3>
+                        <p>Selección de etiquetas nacionales e internacionales junto con coctelería botánica diseñada para armonizar cada tiempo.</p>
+                        <ul class="elite-servicio-card__lista">
+                            <li>Vinos y destilados seleccionados</li>
+                            <li>Mixología con botánicos frescos</li>
+                            <li>Sugerencias según tu elección</li>
+                        </ul>
+                    </div>
+                    <a class="elite-servicio-card__btn" href="{{ '/reservaciones/nueva' if usuario is defined and usuario else '/registro' }}">Reservar experiencia</a>
+                </article>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal-opiniones" class="elite-modal">
+        <div class="elite-modal__caja">
+            <header class="elite-modal__cabecera">
+                <div>
+                    <p class="etiqueta">Reseñas verificadas</p>
+                    <h2>Opiniones de comensales</h2>
+                </div>
+                <button type="button" class="elite-modal__cerrar" data-modal-cerrar aria-label="Cerrar">✕</button>
+            </header>
+
+            <section class="elite-resumen-estrellas" aria-label="Resumen general de calificaciones">
+                <div class="elite-resumen-estrellas__promedio">
+                    <span id="promedio-estrellas-valor" class="elite-resumen-estrellas__numero">5.0 ★</span>
+                    <span id="total-opiniones-texto" class="elite-resumen-estrellas__meta">Promedio general · 6 reseñas base</span>
+                </div>
+                <div id="desglose-estrellas" class="elite-resumen-estrellas__desglose">
+                    <span class="elite-resumen-estrellas__pill">5★: 0</span>
+                    <span class="elite-resumen-estrellas__pill">4★: 0</span>
+                    <span class="elite-resumen-estrellas__pill">3★: 0</span>
+                    <span class="elite-resumen-estrellas__pill">2★: 0</span>
+                    <span class="elite-resumen-estrellas__pill">1★: 0</span>
+                </div>
+            </section>
+
+            <div class="elite-filtros-estrellas" role="group" aria-label="Clasificar comentarios por estrellas">
+                <button type="button" class="elite-filtro-btn activo" data-filtro-estrellas="">Todas</button>
+                <button type="button" class="elite-filtro-btn" data-filtro-estrellas="5">5 ★</button>
+                <button type="button" class="elite-filtro-btn" data-filtro-estrellas="4">4 ★</button>
+                <button type="button" class="elite-filtro-btn" data-filtro-estrellas="3">3 ★</button>
+                <button type="button" class="elite-filtro-btn" data-filtro-estrellas="2">2 ★</button>
+                <button type="button" class="elite-filtro-btn" data-filtro-estrellas="1">1 ★</button>
+            </div>
+
+            <form id="form-nueva-opinion" class="elite-opinion-barra">
+                <input
+                    type="text"
+                    id="opinion-nombre"
+                    placeholder="Tu nombre"
+                    maxlength="80"
+                    value="{{ usuario.nombre_completo.split()[0] if usuario is defined and usuario and usuario.nombre_completo is defined else '' }}"
+                    required
+                >
+                <select id="opinion-estrellas" aria-label="Calificación">
+                    <option value="5">★★★★★ (5)</option>
+                    <option value="4">★★★★☆ (4)</option>
+                    <option value="3">★★★☆☆ (3)</option>
+                    <option value="2">★★☆☆☆ (2)</option>
+                    <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+                <input
+                    type="text"
+                    id="opinion-texto"
+                    placeholder="Escribe aquí tu opinión sobre tu visita..."
+                    maxlength="240"
+                    required
+                >
+                <button type="submit" id="btn-publicar-opinion">Publicar</button>
+            </form>
+            <div id="estado-opinion" class="elite-opinion-estado" role="status" aria-live="polite"></div>
+
+            <div id="lista-opiniones-grid" class="elite-modal__grid">
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“Desde la recepción hasta el último postre se nota el cuidado en cada detalle. El ritmo entre tiempos fue perfecto.”</p>
+                    <strong>Valeria Mendoza · Cena de aniversario</strong>
+                </article>
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“La sugerencia de maridaje elevó cada platillo sin opacar los sabores principales. Sin duda volveremos pronto.”</p>
+                    <strong>Rodrigo Castellanos · Menú degustación</strong>
+                </article>
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“Un espacio cálido, silencioso y elegante donde realmente se puede conversar y disfrutar de cocina bien ejecutada.”</p>
+                    <strong>Camila Ortega · Visita de fin de semana</strong>
+                </article>
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“La cocción de cada corte y entrada llegó en su punto exacto. Una experiencia que se siente cuidada de principio a fin.”</p>
+                    <strong>Andrés Villalobos · Cena de negocios</strong>
+                </article>
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“El ambiente invita a quedarse sin prisas y la atención en mesa fue discreta, puntual y muy amable.”</p>
+                    <strong>Sofía Herrera · Reunión familiar</strong>
+                </article>
+                <article class="elite-modal__card" data-estrellas-card="5">
+                    <div class="estrellas">★★★★★</div>
+                    <p>“Sabores muy bien equilibrados y presentaciones impecables. De las mejores mesas en las que hemos estado.”</p>
+                    <strong>Diego Navarro · Noche de degustación</strong>
+                </article>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+      document.addEventListener("click", function (e) {
+        const abrir = e.target.closest("[data-modal-abrir]");
+        if (abrir) {
+          e.preventDefault();
+          const dlg = document.getElementById(abrir.getAttribute("data-modal-abrir"));
+          if (!dlg) return;
+          if (typeof dlg.showModal === "function") {
+            dlg.showModal();
+          } else {
+            dlg.setAttribute("open", "");
+          }
+          if (dlg.id === "modal-opiniones" && typeof window.cargarOpinionesBD === "function") {
+            window.cargarOpinionesBD();
+          }
+          return;
+        }
+
+        const cerrar = e.target.closest("[data-modal-cerrar]");
+        if (cerrar) {
+          const dlg = cerrar.closest("dialog");
+          if (!dlg) return;
+          if (typeof dlg.close === "function") {
+            dlg.close();
+          } else {
+            dlg.removeAttribute("open");
+          }
+          return;
+        }
+
+        if (e.target.tagName === "DIALOG" && e.target.classList.contains("elite-modal")) {
+          if (typeof e.target.close === "function") {
+            e.target.close();
+          } else {
+            e.target.removeAttribute("open");
+          }
+        }
+      });
+
+      (function () {
+        const form = document.getElementById("form-nueva-opinion");
+        const grid = document.getElementById("lista-opiniones-grid");
+        const estado = document.getElementById("estado-opinion");
+        const btnSubmit = document.getElementById("btn-publicar-opinion");
+        const promedioEl = document.getElementById("promedio-estrellas-valor");
+        const totalEl = document.getElementById("total-opiniones-texto");
+        const desgloseEl = document.getElementById("desglose-estrellas");
+        const botonesFiltro = Array.from(document.querySelectorAll("[data-filtro-estrellas]"));
+
+        if (!form || !grid) return;
+
+        let filtroActual = "";
+
+        function actualizarResumen(resumen) {
+          if (!resumen) return;
+          const total = Number(resumen.total || 0);
+          const promedio = Number(resumen.promedio || 0).toFixed(1);
+          const conteo = resumen.conteo || {};
+
+          if (promedioEl) promedioEl.textContent = (total > 0 ? promedio : "5.0") + " ★";
+          if (totalEl) {
+            totalEl.textContent = total > 0
+              ? `Promedio general · ${total} ${total === 1 ? "opinión registrada" : "opiniones registradas"}`
+              : "Aún sin opiniones en base de datos";
+          }
+          if (desgloseEl) {
+            desgloseEl.innerHTML = "";
+            [5, 4, 3, 2, 1].forEach((n) => {
+              const pill = document.createElement("span");
+              pill.className = "elite-resumen-estrellas__pill";
+              pill.textContent = `${n}★: ${Number(conteo[String(n)] || 0)}`;
+              desgloseEl.appendChild(pill);
+            });
+          }
+        }
+
+        function aplicarFiltroVisual() {
+          const cards = Array.from(grid.querySelectorAll(".elite-modal__card"));
+          cards.forEach((card) => {
+            const val = card.getAttribute("data-estrellas-card") || "";
+            const mostrar = !filtroActual || val === filtroActual;
+            card.style.display = mostrar ? "" : "none";
+          });
+        }
+
+        function crearTarjeta(op, esDeBD) {
+          const num = Math.max(1, Math.min(5, Number(op.estrellas) || 5));
+          const art = document.createElement("article");
+          art.className = "elite-modal__card";
+          art.setAttribute("data-estrellas-card", String(num));
+          if (esDeBD) art.dataset.desdeBd = "1";
+
+          const divEstrellas = document.createElement("div");
+          divEstrellas.className = "estrellas";
+          divEstrellas.textContent = "★".repeat(num) + "☆".repeat(5 - num);
+
+          const pTexto = document.createElement("p");
+          pTexto.textContent = "“" + (op.comentario || op.texto || "") + "”";
+
+          const strongAutor = document.createElement("strong");
+          strongAutor.textContent = (op.nombre || "Comensal") + (op.fecha ? " · " + op.fecha : " · Opinión verificada");
+
+          art.append(divEstrellas, pTexto, strongAutor);
+          return art;
+        }
+
+        async function cargarOpinionesBD() {
+          try {
+            const url = filtroActual
+              ? `/api/opiniones?estrellas=${encodeURIComponent(filtroActual)}`
+              : "/api/opiniones";
+            const resp = await fetch(url, { headers: { "Accept": "application/json" } });
+            if (!resp.ok) return;
+            const data = await resp.json();
+            const lista = Array.isArray(data) ? data : (data.opiniones || []);
+
+            if (data.resumen) {
+              actualizarResumen(data.resumen);
+            }
+
+            grid.querySelectorAll('[data-desde-bd="1"]').forEach((el) => el.remove());
+            lista.slice().reverse().forEach((op) => {
+              grid.prepend(crearTarjeta(op, true));
+            });
+            aplicarFiltroVisual();
+          } catch (_) {}
+        }
+
+        botonesFiltro.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            filtroActual = btn.getAttribute("data-filtro-estrellas") || "";
+            botonesFiltro.forEach((b) => b.classList.toggle("activo", b === btn));
+            cargarOpinionesBD();
+          });
+        });
+
+        window.cargarOpinionesBD = cargarOpinionesBD;
+        cargarOpinionesBD();
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nombre = document.getElementById("opinion-nombre").value.trim();
+          const estrellas = Number(document.getElementById("opinion-estrellas").value) || 5;
+          const comentario = document.getElementById("opinion-texto").value.trim();
+          if (!nombre || !comentario) return;
+
+          if (btnSubmit) btnSubmit.disabled = true;
+          if (estado) estado.textContent = "Guardando tu opinión...";
+
+          try {
+            const resp = await fetch("/api/opiniones", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ nombre, estrellas, comentario })
+            });
+
+            if (!resp.ok) {
+              const err = await resp.json().catch(() => ({}));
+              throw new Error(err.detail || "No se pudo guardar la opinión.");
+            }
+
+            const data = await resp.json();
+            if (data.resumen) {
+              actualizarResumen(data.resumen);
+            }
+            document.getElementById("opinion-texto").value = "";
+            if (estado) estado.textContent = "¡Gracias! Tu opinión quedó guardada.";
+            await cargarOpinionesBD();
+          } catch (err) {
+            if (estado) estado.textContent = err.message || "Error al conectar con el servidor.";
+          } finally {
+            if (btnSubmit) btnSubmit.disabled = false;
+          }
+        });
+      })();
+    </script>
+
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

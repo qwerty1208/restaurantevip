@@ -1,0 +1,70 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera %}
+{% set seccion = "clientes" %}
+{% block titulo %}{{ cliente.nombre_completo }}{% endblock %}
+
+{% block contenido %}
+{% call cabecera(cliente.nombre_completo, cliente.correo_electronico, "Ficha del cliente") %}
+    <boton-reutilizable texto="Volver" tipo="secundario" enlace="/panel/clientes"></boton-reutilizable>
+    {% if puede(usuario.nombre_rol, "membresias") %}<boton-reutilizable texto="Membresía" enlace="/panel/membresias?buscar={{ cliente.nombre_completo|urlencode }}"></boton-reutilizable>{% endif %}
+{% endcall %}
+
+<div class="body-rejilla">
+    {{ stat("Visitas", cliente.visitas) }}
+    {{ stat("Nivel", cliente.nombre_nivel or "—", "info") }}
+    {{ stat("Reservaciones", conteo.total) }}
+    {{ stat("Completadas", conteo.completada, "exito") }}
+    {{ stat("Canceladas", conteo.cancelada, "peligro") }}
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Datos y membresía</h2>
+        <dl class="detalle-lista">
+            <dt>Teléfono</dt><dd>{{ cliente.telefono }}</dd>
+            <dt>Cuenta</dt><dd>{{ "Activa" if cliente.activo else "Inactiva" }}</dd>
+            <dt>Beneficio</dt><dd>{{ cliente.beneficio or "—" }}</dd>
+            <dt>Estado</dt><dd>{{ insignia(cliente.estado) }} ({{ cliente.dias }} días)</dd>
+            <dt>Vigencia</dt><dd>{{ cliente.membresia_inicio|fecha }} al {{ cliente.membresia_fin|fecha }}</dd>
+        </dl>
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Renovaciones</h2>
+        {% if renovaciones %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Fecha</th><th>Días</th><th>Nuevo vencimiento</th><th>Administrador</th></tr></thead>
+            <tbody>{% for r in renovaciones %}
+                <tr><td>{{ r.fecha|fecha }}</td><td>+{{ r.dias_agregados }}</td><td>{{ r.nueva_fecha|fecha }}</td><td>{{ r.administrador or "—" }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Sin renovaciones.</p>{% endif %}
+    </section>
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Reservaciones</h2>
+        {% if reservas %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in reservas %}
+                <tr><td>{{ r.fecha|fecha }}</td><td>{{ r.hora|hora }}</td><td>{{ r.comensales }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Sin reservaciones.</p>{% endif %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Consumos</h2>
+        {% if ingresos %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Fecha</th><th>Monto</th><th>Beneficio</th></tr></thead>
+            <tbody>{% for i in ingresos %}
+                <tr><td>{{ i.fecha|fecha }}</td><td>${{ "%.2f"|format(i.monto) }}</td><td>{{ i.beneficio_aplicado or "—" }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Sin consumos registrados.</p>{% endif %}
+    </section>
+</div>
+{% endblock %}

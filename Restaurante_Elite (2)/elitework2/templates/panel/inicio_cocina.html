@@ -1,0 +1,39 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera %}
+{% set seccion = "inicio" %}
+{% block titulo %}Cocina{% endblock %}
+
+{% block contenido %}
+{% call cabecera("Cocina", "Lo que viene hoy y esta semana, y el estado de la carta.", "Chef") %}
+    <boton-reutilizable texto="Administrar menú" enlace="/panel/menu"></boton-reutilizable>
+{% endcall %}
+
+<div class="body-rejilla">
+    {{ stat("Comensales hoy", comensales_hoy, "info") }}
+    {{ stat("Reservaciones hoy", reservas_hoy|length) }}
+    {{ stat("Platillos disponibles", menu.disponibles, "exito") }}
+    {{ stat("Agotados", menu.agotados, "peligro") }}
+    {{ stat("Destacados", menu.destacados, "aviso") }}
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Servicio de hoy</h2>
+        {% if reservas_hoy %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Hora</th><th>Cliente</th><th>Personas</th><th>Notas / alergias</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in reservas_hoy %}
+                <tr><td><strong>{{ r.hora|hora }}</strong></td><td>{{ r.cliente }}</td><td>{{ r.comensales }}</td><td>{{ r.notas or "—" }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">No hay reservaciones para hoy.</p>{% endif %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Notas de los próximos 7 días</h2>
+        {% for r in con_notas %}
+        <p><strong>{{ r.fecha|fecha }} {{ r.hora|hora }}</strong> · {{ r.cliente }} ({{ r.comensales }})<br><span class="body-texto-mutado">{{ r.notas }}</span></p>
+        {% else %}<p class="body-vacio">Sin notas especiales ni alergias registradas.</p>{% endfor %}
+    </section>
+</div>
+{% endblock %}

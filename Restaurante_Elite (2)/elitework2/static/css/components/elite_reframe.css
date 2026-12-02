@@ -1,0 +1,54 @@
+
+/* ELITE REFRAME — editorial dining experience */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--er-ink:#191714;--er-paper:#f5f0e7;--er-card:#fffdf9;--er-gold:#b68a43;--er-muted:#7b7368}
+html{scroll-behavior:smooth;overflow-x:hidden}body{font-family:'DM Sans',sans-serif;background:var(--er-paper);color:var(--er-ink);overflow-x:hidden}
+h1,h2,h3,.elite-hero h1,.seccion__encabezado h2{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.035em}
+img{max-width:100%}
+header:not(.elite-hero){z-index:50}
+.body-contenedor-principal{max-width:none!important;padding:0!important}
+.elite-hero{min-height:min(800px,calc(100vh - 80px));display:grid;grid-template-columns:1.03fr .97fr;gap:0;background:#191714;color:#f7f2e9;padding:clamp(32px,6vw,96px);align-items:center;position:relative;overflow:hidden}
+.elite-hero:before{content:"";position:absolute;width:60vw;height:60vw;border:1px solid #b68a4328;border-radius:50%;left:-38vw;bottom:-35vw}
+.elite-hero__contenido{padding:2rem clamp(0px,3vw,40px) 2rem 0;max-width:720px;position:relative;z-index:2}
+.elite-kicker,.etiqueta{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--er-gold);font-weight:700}
+.elite-hero h1{font-size:clamp(3.7rem,7.5vw,8.4rem);line-height:.91;margin:1.2rem 0;max-width:900px;color:#f6f1e8}
+.elite-hero h1 em,.elite-about h2 em{color:#c9a66b;font-style:italic}
+.elite-hero__texto{max-width:520px;color:#c6bdb0;font-size:1.12rem;line-height:1.8}
+.elite-hero__visual{height:100%;min-height:520px;max-height:720px;position:relative;border-radius:4px 120px 4px 4px;overflow:hidden}
+.elite-hero__visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12100d80,transparent 45%),linear-gradient(90deg,#19171425,transparent)}
+.elite-hero__visual img{height:100%;width:100%;object-fit:cover;object-position:center;transform:scale(1.015)}
+.elite-hero__sello{display:none}
+.elite-hero__caption{position:absolute;z-index:2;bottom:24px;left:28px;right:28px;display:flex;justify-content:space-between;color:#f4eee5;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+.elite-hero__acciones{display:flex;flex-wrap:wrap;gap:12px;margin:2rem 0}
+.elite-hero__datos{display:flex;gap:clamp(24px,4vw,60px);margin-top:3rem;padding-top:1.5rem;border-top:1px solid #ffffff26}
+.elite-hero__datos div{display:flex;flex-direction:column;gap:6px}.elite-hero__datos strong{font:600 1.7rem 'Playfair Display',serif;color:#c9a66b}.elite-hero__datos span{font-size:.75rem;color:#c6bdb0}
+.elite-cinta{background:#c9a66b;color:#191714;display:flex;justify-content:space-around;gap:2rem;flex-wrap:wrap;padding:17px 20px;font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.seccion{padding:clamp(64px,9vw,125px) clamp(24px,7vw,110px)!important;max-width:1600px;margin:auto}
+.seccion__encabezado{text-align:left!important;margin:0 auto 50px!important;max-width:760px!important}
+.seccion__encabezado h1{font-size:clamp(3rem,5vw,5.5rem)!important;line-height:1!important;margin:12px 0 22px!important}
+.seccion__encabezado h2{font-size:clamp(2.4rem,4.5vw,4.5rem)!important;line-height:1.05!important}
+.seccion__encabezado p:not(.etiqueta){max-width:640px;color:var(--er-muted);line-height:1.8}
+.body-rejilla-platillos{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;align-items:stretch}
+tarjeta-platillo{min-width:0}
+.elite-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,100px);align-items:center;background:#e9e1d3;padding:clamp(40px,8vw,110px)}
+.elite-about__foto{height:600px;max-height:65vw;overflow:hidden;border-radius:2px 90px 2px 2px}
+.elite-about__foto img{width:100%;height:100%;object-fit:cover}
+.elite-about__contenido{max-width:620px}.elite-about h2{font-size:clamp(2.6rem,4.5vw,5rem);line-height:1.05}.elite-about__contenido>p:not(.etiqueta){color:#6f665b;line-height:1.9;font-size:1.05rem}.elite-about__firma{margin-top:35px;padding-top:25px;border-top:1px solid #cfc4b3;font-family:'Playfair Display',serif;font-size:1.25rem}.elite-about__firma span{display:block;font:italic .9rem 'DM Sans',sans-serif;color:#766d61;margin-top:8px}
+.elite-membresias{background:#191714;color:#f7f1e8}.elite-membresias .seccion__encabezado h2{color:#f7f1e8}.elite-membresias .seccion__encabezado>p:last-child{color:#bfb6aa}
+.rejilla-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.elite-tier{padding:clamp(25px,3vw,45px)!important;border:1px solid #d7c8ad!important;background:#f9f5ed!important;border-radius:2px!important;box-shadow:none!important}.elite-tier h3{font-size:2.3rem!important}.elite-tier--medio{background:#e9ddc9!important}.elite-tier--vip{background:#b68a43!important;color:#171410!important}.elite-tier--vip .body-texto-mutado{color:#493718!important}.lista-beneficios{list-style:none;padding:0;line-height:2.4}.lista-beneficios li:before{content:"✦";color:var(--er-gold);margin-right:12px}.elite-tier--vip .lista-beneficios li:before{color:#21190d}.elite-tier__numero{font-size:.78rem;letter-spacing:.2em;color:var(--er-gold)}
+.elite-galeria .galeria{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:14px}.galeria__foto{height:280px;overflow:hidden}.galeria__foto:first-child{height:380px;grid-row:span 1}.galeria__foto img{height:100%;width:100%;object-fit:cover;transition:transform .5s}.galeria__foto:hover img{transform:scale(1.04)}
+.elite-servicios .servicio{background:var(--er-card);padding-bottom:25px;border:1px solid #e5dccf}.servicio img{width:100%;height:260px;object-fit:cover}.servicio h3,.servicio p{margin-left:25px;margin-right:25px}.servicio h3{font-size:1.6rem}.servicio p{color:var(--er-muted);line-height:1.7}
+.elite-opiniones{background:#e9e1d3}.opinion{padding:28px;background:#fffdf9;border:1px solid #e0d6c6}.opinion p{line-height:1.8;color:#675e53}.opinion h3{font-size:1.3rem}.estrellas{color:#b68a43;letter-spacing:.12em}
+.elite-cta{background:#191714;color:#f5f0e7;text-align:center;padding:90px 24px}.elite-cta h2{font-size:clamp(2.6rem,5vw,5rem);max-width:800px;margin:20px auto}.elite-cta p:not(.etiqueta){color:#bdb4a8}
+.menu-herramientas{margin:0 auto 28px;max-width:1400px;padding:25px clamp(20px,5vw,70px);background:#fffdf9;border:1px solid #e4d9c7;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.menu-herramientas input{min-width:min(320px,100%);padding:15px 18px;border:1px solid #ded4c5;background:#f6f1e8;border-radius:2px}
+.body-chips{display:flex;gap:8px;flex-wrap:wrap}.body-chip{border:1px solid #d9c9ad;border-radius:50px;padding:10px 17px;background:transparent;color:var(--er-ink);cursor:pointer}.body-chip--activo{background:#191714;color:#f8f2e9;border-color:#191714}
+.menu-conteo{max-width:1400px;margin:0 auto 20px;padding:0 clamp(20px,5vw,70px)}
+.catalogo-aviso-respaldo{max-width:1400px;margin:25px auto;padding:18px 22px;background:#f7e9d0;color:#6e4819;border:1px solid #e5c48d}
+.body-pie-formulario{padding:25px;text-align:center}
+header.seccion__encabezado:has(h1){padding:clamp(60px,9vw,120px) clamp(20px,7vw,110px) 30px}
+@media(max-width:950px){.elite-hero{grid-template-columns:1fr;padding:45px 28px}.elite-hero__visual{min-height:420px;height:55vw}.elite-hero h1{font-size:clamp(3.5rem,12vw,6rem)}.body-rejilla-platillos{grid-template-columns:repeat(2,minmax(0,1fr))!important}.elite-about{grid-template-columns:1fr}.elite-about__foto{height:430px;max-height:none}.rejilla-3{grid-template-columns:1fr 1fr}.elite-galeria .galeria{grid-template-columns:1fr 1fr}.galeria__foto{height:230px}}
+@media(max-width:620px){.elite-hero{padding:34px 22px}.elite-hero__visual{min-height:320px;border-radius:2px 55px 2px 2px}.elite-hero__datos{gap:18px}.elite-hero__datos strong{font-size:1.4rem}.elite-hero__datos span{font-size:.68rem}.elite-cinta{justify-content:center;text-align:center}.seccion{padding:60px 20px!important}.body-rejilla-platillos{grid-template-columns:1fr!important}.rejilla-3{grid-template-columns:1fr}.elite-galeria .galeria{grid-template-columns:1fr 1fr}.galeria__foto{height:190px}.menu-herramientas{margin:0 16px 24px;padding:20px;display:block}.menu-herramientas input{width:100%;margin-top:18px;box-sizing:border-box}.elite-about{padding:35px 22px}.elite-about__foto{height:320px}.elite-cta{padding:65px 20px}}
+/* Keep the embedded app viewport from producing sideways scrollbars */
+body,main,.elite-hero,.seccion,.elite-about,.elite-galeria{max-width:100%;box-sizing:border-box}

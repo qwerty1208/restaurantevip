@@ -1,0 +1,57 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import stat, cabecera, filtros, campo, insignia_rol, accion %}
+{% set seccion = "cuentas" %}
+{% block titulo %}Cuentas{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Cuentas de usuario", "Personal del restaurante y clientes registrados.") }}
+
+<div class="body-rejilla">
+    {{ stat("Total", contadores.total) }}
+    {{ stat("Personal", contadores.personal, "info") }}
+    {{ stat("Clientes", contadores.clientes, "exito") }}
+    {{ stat("Activas", contadores.activos, "aviso") }}
+</div>
+
+<section class="body-tarjeta" style="margin-bottom: 1.5rem;">
+    <h2>Nueva cuenta de personal</h2>
+    <form method="post" action="/panel/cuentas/nueva" class="body-formulario">
+        <div class="body-fila-campos">
+            {{ campo("nombre", "Nombre completo", maxlength=150) }}
+            {{ campo("correo", "Correo electrónico", "email", autocomplete="off") }}
+            {{ campo("contrasena", "Contraseña", "password", autocomplete="new-password", minlength=8) }}
+            <div class="body-campo-entrada">
+                <label for="rol">Rol</label>
+                <select id="rol" name="rol" required>
+                    <option value="chef">Chef (menú y cocina)</option>
+                    <option value="mesero">Mesero (reservaciones y clientes)</option>
+                    <option value="admin">Administrador (acceso total)</option>
+                </select>
+            </div>
+        </div>
+        <div><boton-reutilizable texto="Crear cuenta"></boton-reutilizable></div>
+    </form>
+</section>
+
+<section class="body-tarjeta">
+    {{ filtros("/panel/cuentas", buscar) }}
+    {% if cuentas %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th>Creada</th><th>Acción</th></tr></thead>
+        <tbody>{% for u in cuentas %}
+            <tr>
+                <td>{{ u.nombre_completo }}</td><td>{{ u.correo_electronico }}</td>
+                <td>{{ insignia_rol(u.nombre_rol) }}</td>
+                <td><span class="insignia insignia--{{ 'exito' if u.activo else 'peligro' }}">{{ "Activa" if u.activo else "Inactiva" }}</span></td>
+                <td>{{ u.ultimo_acceso|fecha_hora }}</td><td>{{ u.fecha_creacion|fecha }}</td>
+                <td>{% if u.id_usuario != usuario.id_usuario %}
+                    {% call accion("/panel/cuentas/%d/estado" % u.id_usuario, "Desactivar" if u.activo else "Activar", "peligro" if u.activo else "exito", ("¿Desactivar la cuenta de " ~ u.nombre_completo ~ "?") if u.activo else "") %}
+                    <input type="hidden" name="activo" value="{{ 0 if u.activo else 1 }}">
+                    {% endcall %}
+                {% else %}<span class="body-texto-mutado">Tú</span>{% endif %}</td>
+            </tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">No se encontraron cuentas.</p>{% endif %}
+</section>
+{% endblock %}

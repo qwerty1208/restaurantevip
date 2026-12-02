@@ -1,0 +1,25 @@
+{# Diseño del panel del personal: barra lateral (según el rol) + contenido. Cada página define {% set seccion = "..." %} #}
+{% extends "base.html" %}
+
+{% block cabecera %}{% endblock %}
+{% block pie %}{% endblock %}
+
+{% block cuerpo %}
+<div class="panel">
+    <aside class="panel-lateral">
+        <a href="/" class="header-titulo-marca">{{ marca }}</a>
+        {% for clave, url, texto in enlaces_panel(usuario.nombre_rol) %}
+        <a href="{{ url }}" class="panel-enlace{% if seccion == clave %} panel-enlace--activo{% endif %}">{{ texto }}</a>
+        {% endfor %}
+        <div class="panel-usuario">
+            <strong>{{ usuario.nombre_completo }}</strong>
+            <span>{{ etiqueta_rol(usuario.nombre_rol) }}</span>
+        </div>
+        <form method="post" action="/logout"><button class="enlace-boton panel-enlace">Cerrar sesión</button></form>
+    </aside>
+    <main class="panel-contenido">
+        {% include "componentes/flash.html" %}
+        {% block contenido %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

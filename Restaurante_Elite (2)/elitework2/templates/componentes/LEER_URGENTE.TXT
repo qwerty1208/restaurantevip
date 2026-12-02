@@ -1,0 +1,55 @@
+================================================================
+GUÍA RÁPIDA DEL PROYECTO (LEE ESTO ANTES DE COPIAR Y PEGAR CÓDIGO)
+================================================================
+
+El backend está dividido en capas estrictas. Piensa en el sistema como un restaurante real:
+
+1. CONTROLADORES (Zona segura)  -> backend/controladores/ y backend/main.py
+   Son los Meseros: reciben la petición (ej. /login) y entregan la respuesta (tu HTML).
+   Aquí puedes crear rutas nuevas. Cada vista nueva necesita su ruta @router.get(...) o 404.
+   - Rutas públicas: auth_controlador.py (login, registro) y main.py (menú).
+   - Rutas de clientes: cliente_controlador.py  (requieren sesión con rol "cliente").
+   - Rutas del panel:   panel_controlador.py y menu_controlador.py (personal: admin, chef y mesero).
+   - QUIÉN PUEDE ENTRAR A QUÉ se define en backend/core/permisos.py. Para dar o quitar un permiso se
+     cambia ahí (y el menú lateral se ajusta solo). En plantillas: {% if puede(usuario.nombre_rol, "menu") %}
+
+2. SERVICIOS (Precaución)       -> backend/servicios/
+   Son los Chefs: aplican las reglas de negocio (ej. "solo se completa una reservación confirmada").
+   reglas_membresia.py contiene las reglas puras (niveles, vigencias) y tiene pruebas.
+
+3. ESQUEMAS (Restringido)       -> backend/esquemas/
+   Seguridad de la puerta: Pydantic valida los datos de los formularios (con mensajes en español).
+
+4. REPOSITORIOS Y DB (No tocar) -> backend/repositorios/ y backend/db/
+   El Almacén: el único lugar con SQL. Si necesitas un dato nuevo para tu diseño, pídelo.
+   Todos los repositorios heredan de RepositorioBase (CRUD genérico).
+
+PLANTILLAS (tu zona: templates/)
+- Toda página hereda de un diseño base. Solo escribes el contenido de tu página:
+      {% extends "base.html" %}                 (sitio público y área del cliente)
+      {% extends "base_panel.html" %}           (panel admin; añade {% set seccion = "clientes" %})
+      {% block contenido %} ... {% endblock %}
+- El header y el footer viven en templates/componentes/ (header.html, footer.html). Edítalos ahí,
+  NO los copies en cada página.
+- Macros reutilizables en componentes/macros.html (insignia, stat, cabecera, campo, filtros, accion).
+- Los avisos (éxito/error) se muestran solos con <alerta-notificacion>; no hace falta escribirlos.
+- Los datos que vienen de la base de datos se imprimen con {{ variable }} (Jinja los escapa solo).
+  Nunca uses el filtro |safe con datos de usuarios.
+
+ESTILOS (static/css/)
+- base/variables.css  -> colores y medidas globales (cambia aquí la paleta de toda la web).
+- layout/1_header.css, components/2_body.css, components/2_cuenta.css, layout/3_footer.css
+  Estándar 1-2-3: 1 = header/navegación, 2 = cuerpo, 3 = footer. Clases con prefijo (header-, body-, footer-).
+
+COMPONENTES JS (static/js/components/) -> ver guia_de_uso_heredables.html
+- Todos heredan de ComponenteBase. Usa ComponenteBase.escapar() para cualquier dato dinámico.
+
+CÓMO PROBAR (no necesitan base de datos):
+      python -m unittest discover -s backend/tests -t .
+
+REGLAS DE ORO PARA EL FLUJO DE TRABAJO:
+* Ramas de Git: nunca hagas commits directos sobre 'main'. Crea tu rama (git checkout -b rama-frontend)
+  y haremos merge cuando tu diseño esté listo.
+* Secretos: jamás escribas contraseñas ni URLs de base de datos en el código. Van en el archivo .env
+  (copia .env.example). El archivo .env NO se sube a Git.
+* Estáticos: todo CSS, JS e imágenes nuevas viven dentro de static/.

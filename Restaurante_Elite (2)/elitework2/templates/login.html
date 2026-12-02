@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "componentes/macros.html" import campo %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<section class="auth-shell auth-shell--login">
+  <aside class="auth-visual auth-visual--login">
+    <div class="auth-visual__overlay"></div>
+    <div class="auth-visual__content"><span class="auth-kicker">RESTAURANTE · EXPERIENCIA</span><h2>Una mesa.<br>Un momento.<br><em>Una memoria.</em></h2><p>La excelencia se disfruta mejor cuando cada detalle está pensado para ti.</p><div class="auth-visual__rule"></div><span class="auth-visual__foot">RESTAURANTE ÉLITE · DESDE 2024</span></div>
+  </aside>
+  <div class="auth-panel"><div class="auth-panel__inner">
+    <span class="auth-kicker auth-kicker--dark">BIENVENIDO DE NUEVO</span><h1>Iniciar sesión</h1><p class="auth-subtitle">Accede a tus reservaciones y beneficios exclusivos.</p>
+    <form method="post" action="/login" class="body-formulario auth-form"> {{ campo("correo", "Correo electrónico", "email", autocomplete="email") }} {{ campo("contrasena", "Contraseña", "password", autocomplete="current-password") }}<button class="auth-submit" type="submit">Ingresar <span>→</span></button></form>
+    <div class="passkey-separador">O usa una llave de acceso de tu dispositivo</div>
+    <button type="button" class="auth-submit passkey-login" id="passkey-login">Ingresar con Face ID / Windows Hello</button>
+    <p id="passkey-message" role="status" class="auth-subtitle"></p>
+    <p class="auth-switch">¿Todavía no eres miembro? <a href="/registro">Crear cuenta</a></p><div class="auth-note"><span>✦</span> Gastronomía, servicio y momentos inolvidables.</div>
+  </div></div>
+</section>
+<script type="module" src="/static/js/passkeys.js"></script>
+{% endblock %}

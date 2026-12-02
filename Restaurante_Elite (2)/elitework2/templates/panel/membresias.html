@@ -1,0 +1,42 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera, filtros, accion, OPCIONES_MEMBRESIA %}
+{% set seccion = "membresias" %}
+{% block titulo %}Membresías{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Membresías", "Renueva vigencias y ajusta el nivel de cada cliente.") }}
+
+<div class="body-rejilla">
+    {{ stat("Total", contadores.total) }}
+    {{ stat("Activas", contadores.activas, "exito") }}
+    {{ stat("Por vencer (30 días)", contadores.por_vencer, "aviso") }}
+    {{ stat("Vencidas", contadores.vencidas, "peligro") }}
+</div>
+
+<section class="body-tarjeta">
+    {{ filtros("/panel/membresias", buscar, estado, OPCIONES_MEMBRESIA) }}
+    {% if clientes %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Cliente</th><th>Visitas</th><th>Vence</th><th>Estado</th><th>Cambiar nivel</th><th>Renovar</th></tr></thead>
+        <tbody>{% for c in clientes %}
+            <tr>
+                <td><a href="/panel/clientes/{{ c.id_cliente }}">{{ c.nombre_completo }}</a></td>
+                <td>{{ c.visitas }}</td>
+                <td>{{ c.membresia_fin|fecha }}{% if c.dias %} <span class="body-texto-mutado">({{ c.dias }} d)</span>{% endif %}</td>
+                <td>{{ insignia(c.estado) }}</td>
+                <td>{% call accion("/panel/membresias/%d/nivel" % c.id_cliente, "Guardar") %}
+                    <select name="id_nivel" aria-label="Nivel">
+                        {% for n in niveles %}<option value="{{ n.id_nivel }}"{% if n.id_nivel == c.id_nivel %} selected{% endif %}>{{ n.nombre_nivel }}</option>{% endfor %}
+                    </select>
+                {% endcall %}</td>
+                <td>{% call accion("/panel/membresias/%d/renovar" % c.id_cliente, "Renovar", "exito", "¿Renovar la membresía de " ~ c.nombre_completo ~ "?") %}
+                    <select name="dias" aria-label="Duración">
+                        {% for d in (30, 90, 180, 365) %}<option value="{{ d }}">{{ d }} días</option>{% endfor %}
+                    </select>
+                {% endcall %}</td>
+            </tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">No se encontraron clientes.</p>{% endif %}
+</section>
+{% endblock %}

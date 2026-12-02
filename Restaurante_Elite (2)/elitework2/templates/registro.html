@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "componentes/macros.html" import campo %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<section class="auth-shell auth-shell--register">
+  <aside class="auth-visual auth-visual--register"><div class="auth-visual__overlay"></div><div class="auth-visual__content"><span class="auth-kicker">EL PRIVILEGIO DE DISFRUTAR</span><h2>Tu próxima<br>experiencia<br><em>comienza aquí.</em></h2><p>Forma parte de nuestra comunidad y descubre beneficios diseñados alrededor de tu gusto.</p><div class="auth-visual__rule"></div><span class="auth-visual__foot">RESTAURANTE ÉLITE · EXPERIENCIA PREMIUM</span></div></aside>
+  <div class="auth-panel"><div class="auth-panel__inner auth-panel__inner--register"><span class="auth-kicker auth-kicker--dark">ÚNETE A ÉLITE</span><h1>Crear cuenta</h1><p class="auth-subtitle">Reserva, acumula visitas y disfruta beneficios.</p>
+    <form method="post" action="/registro" class="body-formulario auth-form"> {{ campo("nombre", "Nombre completo", valor=form.nombre if form else "", autocomplete="name", maxlength=150) }} {{ campo("telefono", "Teléfono", "tel", form.telefono if form else "", autocomplete="tel") }} {{ campo("correo", "Correo electrónico", "email", form.correo if form else "", autocomplete="email") }} {{ campo("contrasena", "Contraseña", "password", autocomplete="new-password", minlength=8) }} {{ campo("confirmar", "Confirmar contraseña", "password", autocomplete="new-password", minlength=8) }}<button class="auth-submit" type="submit">Crear cuenta <span>→</span></button></form>
+    <p class="auth-switch">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p><div class="auth-note"><span>✦</span> El buen gusto también se comparte.</div>
+  </div></div>
+</section>
+{% endblock %}

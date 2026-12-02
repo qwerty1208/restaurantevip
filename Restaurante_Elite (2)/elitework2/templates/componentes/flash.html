@@ -1,0 +1,6 @@
+{# Muestra el error de formulario (si lo hay) o el mensaje flash de la redirección anterior #}
+{% if error %}
+<alerta-notificacion mensaje="{{ error }}" tipo="error"></alerta-notificacion>
+{% elif flash %}
+<alerta-notificacion mensaje="{{ flash.mensaje }}" tipo="{{ flash.tipo }}"></alerta-notificacion>
+{% endif %}

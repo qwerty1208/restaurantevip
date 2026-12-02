@@ -1,0 +1,17 @@
+/* ÉLITE VISION — nueva capa visual */
+:root{--ev-ink:#171512;--ev-gold:#c8a568;--ev-cream:#f5f0e7;--ev-paper:#fffdf9;--ev-muted:#766e63}
+body{background:var(--ev-cream)}
+.body-contenedor-principal{max-width:1440px;margin:auto;padding-inline:clamp(1rem,4vw,4.5rem)}
+.seccion__encabezado{padding:clamp(4rem,8vw,7rem) 1.5rem 3rem!important;position:relative;overflow:hidden}
+.seccion__encabezado:before{content:'É';position:absolute;right:4%;top:-.4em;font:italic 24rem/1 Georgia;color:rgba(192,157,96,.055);pointer-events:none}
+.seccion__encabezado h1{font-size:clamp(3.2rem,7vw,6rem)!important;line-height:.98!important;max-width:900px;margin:1rem auto!important}
+.seccion__encabezado>p:last-child{font-size:1.1rem!important;max-width:620px!important}
+.menu-herramientas{max-width:1240px!important;border:1px solid #e4d8c4!important;border-radius:24px!important;padding:1.35rem!important;box-shadow:0 18px 60px rgba(36,26,14,.06)!important;display:flex;gap:1.2rem!important;align-items:center!important;background:rgba(255,253,249,.85)!important;backdrop-filter:blur(12px)}
+#filtros-menu{display:flex;flex-wrap:wrap;gap:.55rem!important}
+.menu-herramientas input[type=search]{border-radius:999px!important;padding:1rem 1.3rem!important;max-width:350px!important;background:#f5f0e7!important}
+.body-rejilla-platillos{max-width:1240px!important;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))!important;gap:1.8rem!important}
+.body-rejilla-platillos tarjeta-platillo{min-height:430px}
+.catalogo-aviso-respaldo{max-width:1240px;margin:0 auto 1.5rem;padding:1rem 1.3rem;border-radius:12px;border:1px solid #dfc995;background:#f9f1df;color:#765a2b}
+.menu-conteo{max-width:1240px;margin:1rem auto;color:#a17b43!important;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.body-pie-formulario{text-align:center;max-width:1240px}
+@media(max-width:720px){.body-contenedor-principal{padding-inline:1rem}.seccion__encabezado{padding:3rem .5rem 2rem!important}.seccion__encabezado h1{font-size:clamp(2.5rem,12vw,4rem)!important}.menu-herramientas{border-radius:18px!important;display:grid!important}.menu-herramientas input[type=search]{width:100%;max-width:none!important}.body-rejilla-platillos{grid-template-columns:1fr!important}}

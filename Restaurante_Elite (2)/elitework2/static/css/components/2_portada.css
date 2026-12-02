@@ -1,0 +1,28 @@
+/* Restaurante Élite · renovación visual */
+.etiqueta{color:#a77b2d;text-transform:uppercase;letter-spacing:.22em;font-weight:800;font-size:.78rem;margin-bottom:1rem}
+.portada{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(3rem,7vw,6rem) 0 3.5rem}
+.portada h1{font-size:clamp(2.8rem,5.6vw,5.1rem);line-height:1.04;letter-spacing:-.045em;margin-bottom:1.35rem;color:#171613}
+.portada p{font-size:1.08rem;line-height:1.85;color:#615c53;max-width:56ch;margin-bottom:1.8rem}
+.portada__acciones{display:flex;flex-wrap:wrap;gap:.9rem}
+.portada__imagen{position:relative;height:clamp(380px,46vw,570px);border-radius:8px 100px 8px 8px;overflow:hidden;box-shadow:0 25px 65px rgba(35,25,10,.22);isolation:isolate}
+.portada__imagen:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,12,10,.55),transparent 50%);pointer-events:none}
+.portada__imagen img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.portada__imagen:hover img{transform:scale(1.04)}
+.portada__tarjeta{position:absolute;z-index:1;left:1.4rem;bottom:1.4rem;background:rgba(18,17,15,.82);color:#fff;padding:1.2rem 1.5rem;border:1px solid rgba(212,180,106,.45);border-radius:4px;backdrop-filter:blur(14px)}
+.portada__tarjeta h4{color:#f8f3e8;font-size:1.2rem;margin:.25rem 0}.portada__tarjeta p{color:#e1d8c7;font-size:.88rem;margin:0;line-height:1.5}
+.estrellas{color:#d5b56c;letter-spacing:.15em}
+.seccion{margin-top:clamp(4rem,8vw,7rem);padding:clamp(1.5rem,3vw,2.5rem) 0}
+.seccion__encabezado{text-align:center;max-width:800px;margin:0 auto 3rem}
+.seccion__encabezado h1,.seccion__encabezado h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.035em;margin:.6rem 0 1rem;color:#1b1915}
+.seccion__encabezado p:last-child{color:#716b60;line-height:1.8;font-size:1rem}
+.seccion__pie{text-align:center;margin-top:2.4rem}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.galeria__foto{height:270px;overflow:hidden;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.12)}.galeria__foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.galeria__foto:hover img{transform:scale(1.06)}
+.rejilla-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.servicio,.opinion{background:#fff;border-radius:5px;border:1px solid #e7dfd2;box-shadow:0 12px 35px rgba(30,24,15,.07);transition:transform .3s,box-shadow .3s;overflow:hidden}.servicio:hover,.opinion:hover{transform:translateY(-5px);box-shadow:0 20px 45px rgba(30,24,15,.12)}
+.servicio img{width:100%;height:245px;object-fit:cover;display:block}.servicio h3{font-size:1.45rem;padding:1.4rem 1.4rem .5rem}.servicio p{padding:0 1.4rem 1.6rem;color:#706a60;line-height:1.7}
+.opinion{padding:2rem;text-align:center;position:relative}.opinion:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#b38a43}.opinion img{width:76px;height:76px;border-radius:50%;object-fit:cover;margin-bottom:1rem}.opinion h3{margin-bottom:.4rem}.opinion .estrellas{font-size:1.1rem;margin-bottom:.8rem}.opinion p{color:#706a60;line-height:1.75}
+.lista-beneficios{list-style:none;margin-top:1rem;line-height:2}.lista-beneficios li:before{content:"✦ ";color:#b38a43}.membresia-destacada{border:1px solid #b38a43!important}
+@media(max-width:900px){.portada{grid-template-columns:1fr;padding-top:2.5rem}.portada__imagen{height:390px}.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.rejilla-3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.portada h1{font-size:2.7rem}.portada__imagen{height:300px;border-radius:5px 55px 5px 5px}.galeria{gap:.65rem}.galeria__foto{height:180px}.rejilla-3{grid-template-columns:1fr}.seccion__encabezado h2{font-size:2rem}.portada__tarjeta{left:.8rem;bottom:.8rem;padding:.8rem 1rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}

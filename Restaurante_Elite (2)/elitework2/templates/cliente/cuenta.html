@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera, accion %}
+{% set ICONOS = {"BASICO": "★", "FRECUENTE": "◆", "VIP": "♛"} %}
+{% block titulo %}Mi cuenta{% endblock %}
+
+{% block contenido %}
+<section class="body-tarjeta passkey-box"><h2>Acceso biométrico</h2><p>Registra una llave de acceso de este dispositivo para iniciar sesión con Face ID, Windows Hello o biometría compatible.</p><button type="button" class="auth-submit" id="passkey-register">Registrar Face ID / Passkey</button><p id="passkey-message" role="status"></p></section>
+<script type="module" src="/static/js/passkeys.js"></script>
+{% call cabecera("Hola, " ~ usuario.nombre_completo, "Gestiona tus reservaciones y beneficios.", "Mi cuenta") %}
+    <boton-reutilizable texto="Reservar mesa" enlace="/reservaciones/nueva"></boton-reutilizable>
+{% endcall %}
+
+<div class="body-rejilla">
+    {{ stat("Visitas completadas", cliente.visitas) }}
+    {{ stat("Nivel actual", cliente.nombre_nivel or "—", "info") }}
+    {{ stat("Reservaciones activas", proximas|length, "exito") }}
+    {{ stat("Días de membresía", cliente.dias, "aviso" if cliente.estado != "ACTIVA" else "") }}
+</div>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Próximas reservaciones</h2>
+        {% for r in proximas %}
+        <article class="body-tarjeta reserva-tarjeta">
+            <p class="reserva-tarjeta__fecha">{{ r.fecha|fecha }} · {{ r.hora|hora }} {{ insignia(r.estado) }}</p>
+            <p class="body-texto-mutado">{{ r.comensales }} comensal{{ "es" if r.comensales != 1 }}</p>
+            {% if r.notas %}<p class="reserva-tarjeta__notas">{{ r.notas }}</p>{% endif %}
+            <div class="body-acciones">
+                {% if r.estado == "pendiente" %}
+                <boton-reutilizable texto="Editar" tipo="secundario" tamano="chico" enlace="/reservaciones/{{ r.id_reserva }}/editar"></boton-reutilizable>
+                {% endif %}
+                {{ accion("/reservaciones/%d/cancelar" % r.id_reserva, "Cancelar", "peligro", "¿Cancelar esta reservación?") }}
+            </div>
+        </article>
+        {% else %}
+        <p class="body-vacio">No tienes reservaciones próximas.</p>
+        {% endfor %}
+    </section>
+
+    <section class="membresia-tarjeta">
+        <h2>Mi membresía</h2>
+        <p class="membresia-tarjeta__nivel">{{ ICONOS.get(cliente.nombre_nivel, "") }} {{ cliente.nombre_nivel or "Sin nivel" }}</p>
+        <dl>
+            <dt>Beneficio</dt><dd>{{ cliente.beneficio or "—" }}</dd>
+            <dt>Estado</dt><dd>{{ insignia(cliente.estado) }}</dd>
+            <dt>Vigencia</dt><dd>{{ cliente.membresia_inicio|fecha }} al {{ cliente.membresia_fin|fecha }}</dd>
+        </dl>
+        <div class="body-progreso"><div class="body-progreso__barra" style="width: {{ progreso }}%"></div></div>
+        <p class="body-texto-mutado" style="margin-top: 0.5rem; color: #d1d5db;">
+            {% if siguiente %}Te faltan {{ faltan }} visita{{ "s" if faltan != 1 }} para {{ siguiente.nombre_nivel }}.
+            {% else %}¡Alcanzaste el nivel más alto!{% endif %}
+        </p>
+    </section>
+</div>
+
+<section class="body-tarjeta" style="margin-bottom: 1.5rem;">
+    <h2>Programa de membresías</h2>
+    <div class="body-rejilla" style="margin-bottom: 0;">
+        {% for n in niveles %}
+        <article class="body-tarjeta nivel-tarjeta nivel-tarjeta--{{ n.nombre_nivel|lower }}{% if n.id_nivel == cliente.id_nivel %} nivel-tarjeta--actual{% endif %}">
+            <div class="nivel-tarjeta__icono">{{ ICONOS.get(n.nombre_nivel, "") }}</div>
+            <h3>{{ n.nombre_nivel }}</h3>
+            <p class="body-texto-mutado">{{ n.visitas_min }}{{ "+" if n.visitas_max >= 999999 else " – %d" % n.visitas_max }} visitas</p>
+            <p>{{ n.beneficio }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="body-rejilla body-rejilla--ancha">
+    <section class="body-tarjeta">
+        <h2>Reservaciones anteriores</h2>
+        {% if anteriores %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th></tr></thead>
+            <tbody>{% for r in anteriores %}
+                <tr><td>{{ r.fecha|fecha }}</td><td>{{ r.hora|hora }}</td><td>{{ r.comensales }}</td><td>{{ insignia(r.estado) }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Aún no tienes historial.</p>{% endif %}
+    </section>
+
+    <section class="body-tarjeta">
+        <h2>Historial de visitas</h2>
+        {% if historial %}
+        <div class="body-tabla-contenedor"><table class="body-tabla">
+            <thead><tr><th>Fecha</th><th>Consumo</th><th>Beneficio</th></tr></thead>
+            <tbody>{% for h in historial %}
+                <tr><td>{{ h.fecha|fecha }}</td><td>${{ "%.2f"|format(h.monto) }}</td><td>{{ h.beneficio_aplicado or "—" }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="body-vacio">Aún no registramos visitas completadas.</p>{% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import stat, cabecera, accion %}
+{% set seccion = "menu" %}
+{% block titulo %}Gestión del menú{% endblock %}
+
+{% block contenido %}
+{% call cabecera("Menú", "Agrega platillos, márcalos como agotados o destácalos en la portada.", "Cocina") %}
+    <boton-reutilizable texto="+ Nuevo platillo" enlace="/panel/menu/nuevo"></boton-reutilizable>
+{% endcall %}
+
+<div class="body-rejilla">
+    {{ stat("Platillos", contadores.total) }}
+    {{ stat("Disponibles", contadores.disponibles, "exito") }}
+    {{ stat("Agotados", contadores.agotados, "peligro") }}
+    {{ stat("Destacados", contadores.destacados, "aviso") }}
+</div>
+
+<section class="body-tarjeta">
+    {% if platillos %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Platillo</th><th>Categoría</th><th>Precio</th><th>Kcal</th><th>Estado</th><th>Portada</th><th>Acciones</th></tr></thead>
+        <tbody>{% for p in platillos %}
+            <tr>
+                <td><div class="miniatura-fila">
+                    {% if p.imagen_url %}<img class="miniatura" src="{{ p.imagen_url }}" alt="" loading="lazy">{% else %}<span class="miniatura miniatura--vacia">🍽️</span>{% endif %}
+                    <strong>{{ p.nombre_platillo }}</strong>
+                </div></td>
+                <td>{{ p.categoria or "—" }}</td>
+                <td>${{ "%.2f"|format(p.precio) }}</td>
+                <td>{{ p.calorias or "—" }}</td>
+                <td><span class="insignia insignia--{{ 'exito' if p.disponible else 'peligro' }}">{{ "Disponible" if p.disponible else "Agotado" }}</span></td>
+                <td class="sin-corte">{{ "★ Destacado" if p.destacado else "—" }}</td>
+                <td><div class="body-acciones">
+                    <boton-reutilizable texto="Editar" tipo="secundario" tamano="chico" enlace="/panel/menu/{{ p.id_platillo }}/editar"></boton-reutilizable>
+                    {{ accion("/panel/menu/%d/disponibilidad" % p.id_platillo, "Marcar agotado" if p.disponible else "Marcar disponible", "secundario") }}
+                    {{ accion("/panel/menu/%d/eliminar" % p.id_platillo, "Eliminar", "peligro", "¿Eliminar «" ~ p.nombre_platillo ~ "» del menú?") }}
+                </div></td>
+            </tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">Aún no hay platillos. Agrega el primero.</p>{% endif %}
+</section>
+{% endblock %}

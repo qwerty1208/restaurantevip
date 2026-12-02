@@ -1,0 +1,20 @@
+/* Refinamiento integral de experiencia y panel — Élite */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.panel-lateral{position:sticky;top:0;height:100vh;min-height:100vh;box-shadow:12px 0 35px rgba(0,0,0,.08)}
+.panel-lateral .header-titulo-marca{padding-bottom:1.25rem;border-bottom:1px solid rgba(201,169,107,.22)}
+.panel-lateral .panel-enlace{border:1px solid transparent;letter-spacing:.01em}
+.panel-lateral .panel-enlace--activo{box-shadow:0 6px 20px rgba(201,169,107,.16)}
+.panel-contenido{background:radial-gradient(ellipse at top right,rgba(201,169,107,.08),transparent 38%),#f5f1e8}
+.panel-contenido .body-cabecera{padding:1.2rem 1.4rem;border:1px solid #e7dece;background:#fffdf9;border-radius:16px;box-shadow:0 8px 28px rgba(30,24,15,.04)}
+.panel-contenido .body-stat{border:1px solid #e7dece;border-left:4px solid #c6a15a;border-radius:14px;background:linear-gradient(135deg,#fffdf9,#f8f4ec);padding:1.45rem;box-shadow:0 8px 26px rgba(30,24,15,.045)}
+.panel-contenido .body-stat__valor{font-family:Georgia,serif;font-size:2.35rem;letter-spacing:-.03em}
+.panel-contenido .body-tarjeta{border:1px solid #e7dece;border-radius:15px;box-shadow:0 8px 26px rgba(30,24,15,.045)}
+.panel-contenido .body-tabla-contenedor{border:1px solid #e7dece;border-radius:14px;background:#fffdf9;box-shadow:0 8px 26px rgba(30,24,15,.04)}
+.panel-contenido .body-tabla{min-width:650px}.panel-contenido .body-tabla th{background:#f2ece2;color:#7d6849;padding:.9rem}.panel-contenido .body-tabla td{padding:.85rem}
+.panel-contenido form button,.panel-contenido .body-acciones button{transition:transform .18s ease,filter .18s ease}.panel-contenido form button:hover,.panel-contenido .body-acciones button:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.panel-contenido input,.panel-contenido select,.panel-contenido textarea{background:#fffdf9;border-color:#ddd3c3}
+.menu-herramientas{gap:1rem}.menu-herramientas #filtros-menu{flex:1;min-width:0}.menu-herramientas input[type=search]{max-width:360px}
+#contenedor-platillos tarjeta-platillo{min-width:0}
+@media(max-width:900px){.panel-lateral{position:relative;height:auto;min-height:0;box-shadow:none}.panel-contenido .body-cabecera{padding:1rem}.panel-contenido{padding:1rem}}
+@media(max-width:600px){.menu-herramientas{display:grid}.menu-herramientas input[type=search]{max-width:none;width:100%}.panel-contenido .body-tabla-contenedor{margin-inline:-.2rem}.panel-contenido .body-cabecera{display:block}.panel-contenido .body-stat__valor{font-size:1.9rem}}
+.catalogo-aviso-respaldo{max-width:1100px;margin:0 auto 1rem;padding:.85rem 1rem;border:1px solid #d9bf8d;border-radius:12px;background:#fff8e8;color:#72552b;font-size:.86rem}

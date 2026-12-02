@@ -1,0 +1,9 @@
+{% extends "base_panel.html" %}
+{% set seccion = "mesas" %}
+{% block contenido %}
+<section class="panel-seccion"><header><h1>Mesas y códigos QR</h1><p>Imprime códigos QR para que cada mesa abra el menú digital vinculado.</p></header>
+<div class="mesa-tools"><button onclick="window.print()">Imprimir códigos</button><span>{{mesas|length}} mesas activas</span></div>
+<div class="mesas-grid">{% for mesa in mesas %}<article class="mesa-qr"><h2>{{mesa.nombre}}</h2><img alt="Código QR de {{mesa.nombre}}" loading="lazy" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ request.base_url }}menu%3Fmesa%3D{{mesa.codigo_qr }}"><p>Capacidad {{mesa.capacidad}} · {{mesa.estado}}</p><code>{{request.base_url}}menu?mesa={{mesa.codigo_qr}}</code></article>{% else %}<p>No hay mesas activas. Configura las mesas en PostgreSQL.</p>{% endfor %}</div>
+</section>
+<style>.mesa-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:1rem 0}.mesa-tools button{padding:.7rem 1rem;border-radius:10px;border:0;background:#c59b5b;font-weight:700}.mesas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}.mesa-qr{text-align:center;border:1px solid #bbb;border-radius:18px;padding:1rem}.mesa-qr img{width:180px;max-width:100%;height:auto}.mesa-qr code{font-size:.75rem;overflow-wrap:anywhere}@media print{.panel-lateral,.mesa-tools{display:none!important}.mesas-grid{grid-template-columns:repeat(3,1fr)}.mesa-qr{break-inside:avoid}}</style>
+{% endblock %}

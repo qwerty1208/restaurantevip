@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: restaurante-fullstack-app
+    env: python
+    buildCommand: "pip install -r requirements.txt && python -m backend.db.ejecutor_scripts && python -m backend.db.crear_admin"
+    startCommand: "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SEGURA
+        value: "1"
+      # Se crea (o promueve) este administrador en cada despliegue. Si faltan, no se hace nada.
+      - key: ADMIN_CORREO
+        sync: false
+      - key: ADMIN_NOMBRE
+        value: Administrador
+      - key: ADMIN_CONTRASENA
+        sync: false

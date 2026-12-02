@@ -1,0 +1,47 @@
+{% extends "base_panel.html" %}
+{% from "componentes/macros.html" import insignia, stat, cabecera, filtros, accion %}
+{% set seccion = "reservaciones" %}
+{% set gestiona = puede(usuario.nombre_rol, "gestion_reservas") %}
+{% block titulo %}Reservaciones{% endblock %}
+
+{% block contenido %}
+{{ cabecera("Reservaciones", "Confirma, completa o cancela las reservaciones de los clientes." if gestiona else "Consulta de reservaciones (solo lectura).") }}
+
+<div class="body-rejilla">
+    {{ stat("Total", conteo.total) }}
+    {{ stat("Pendientes", conteo.pendiente, "aviso") }}
+    {{ stat("Confirmadas", conteo.confirmada, "info") }}
+    {{ stat("Completadas", conteo.completada, "exito") }}
+    {{ stat("Canceladas", conteo.cancelada, "peligro") }}
+</div>
+
+<section class="body-tarjeta">
+    {{ filtros("/panel/reservaciones", buscar, estado, [("", "Todos los estados"), ("pendiente", "Pendientes"), ("confirmada", "Confirmadas"), ("completada", "Completadas"), ("cancelada", "Canceladas")]) }}
+    {% if reservas %}
+    <div class="body-tabla-contenedor"><table class="body-tabla">
+        <thead><tr><th>Cliente</th><th>Fecha</th><th>Hora</th><th>Personas</th><th>Notas</th><th>Consumo</th><th>Estado</th>{% if gestiona %}<th>Acciones</th>{% endif %}</tr></thead>
+        <tbody>{% for r in reservas %}
+            {% set base = "/panel/reservaciones/%d/" % r.id_reserva %}
+            <tr>
+                <td>{{ r.cliente }}</td><td>{{ r.fecha|fecha }}</td><td>{{ r.hora|hora }}</td><td>{{ r.comensales }}</td>
+                <td>{{ r.notas or "—" }}</td>
+                <td>{% if r.estado == "completada" %}${{ "%.2f"|format(r.monto_consumo) }}{% else %}—{% endif %}</td>
+                <td>{{ insignia(r.estado) }}</td>
+                {% if gestiona %}<td><div class="body-acciones">
+                    {% if r.estado == "pendiente" %}
+                        {{ accion(base ~ "confirmar", "Confirmar", "exito") }}
+                    {% elif r.estado == "confirmada" %}
+                        {% call accion(base ~ "completar", "Completar", "exito") %}
+                        <input type="number" name="monto" min="0" step="0.01" placeholder="Consumo $" aria-label="Consumo en pesos">
+                        {% endcall %}
+                    {% endif %}
+                    {% if r.estado in ("pendiente", "confirmada") %}
+                        {{ accion(base ~ "cancelar", "Cancelar", "peligro", "¿Cancelar esta reservación?") }}
+                    {% endif %}
+                </div></td>{% endif %}
+            </tr>
+        {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="body-vacio">No se encontraron reservaciones.</p>{% endif %}
+</section>
+{% endblock %}

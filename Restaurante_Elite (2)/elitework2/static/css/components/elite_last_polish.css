@@ -1,0 +1,38 @@
+/* Final visual polish: contrast, tier cards and rhythm */
+body:has(.elite-hero) .elite-hero{background:#191714!important;color:#f6f0e6!important}
+body:has(.elite-hero) .elite-hero h1{color:#f6f0e6!important;text-shadow:none!important}
+body:has(.elite-hero) .elite-hero__texto{color:#c9c0b4!important}
+body:has(.elite-hero) .elite-kicker{color:#c9a66b!important}
+body:has(.elite-hero) .elite-hero__datos{border-color:#ffffff24!important}
+body:has(.elite-hero) .elite-hero__datos span{color:#bdb4a8!important}
+body:has(.elite-hero) .elite-hero__acciones boton-reutilizable{filter:brightness(1.05)}
+.elite-membresias{padding-block:clamp(70px,9vw,130px)!important;background:radial-gradient(ellipse at 50% 0,#30271b 0,#191714 52%)!important;color:#f7f1e8!important}
+.elite-membresias .seccion__encabezado{max-width:760px;margin:0 auto 3.2rem!important;text-align:center}
+.elite-membresias .seccion__encabezado .etiqueta{color:#c8a56b!important;letter-spacing:.22em}
+.elite-membresias .seccion__encabezado h2{font-size:clamp(2.5rem,5vw,4.5rem)!important;color:#f6f0e6!important}
+.elite-membresias .seccion__encabezado>p:last-child{color:#c2b8aa!important}
+.elite-tier-grid{align-items:stretch;gap:clamp(16px,2vw,28px)!important;max-width:1200px;margin-inline:auto}
+.elite-tier{display:flex!important;flex-direction:column!important;min-height:440px;padding:clamp(25px,3vw,38px)!important;border-radius:18px!important;border:1px solid #5b4c38!important;background:linear-gradient(155deg,#f7f2e9,#e9dfce)!important;color:#211c16!important;box-shadow:0 22px 50px #0002!important;transition:transform .25s,box-shadow .25s!important}
+.elite-tier:hover{transform:translateY(-7px);box-shadow:0 28px 60px #0004!important}
+.elite-tier-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.elite-tier__numero{font-size:.72rem!important;letter-spacing:.18em;color:#8e7046!important}
+.elite-tier-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid #bba277;color:#997441;font-size:1.5rem}
+.elite-tier h3{font-family:Georgia,serif!important;font-size:clamp(2rem,3vw,2.7rem)!important;line-height:1.05;margin:.3rem 0 .8rem!important;color:#241d16!important}
+.elite-tier-rango{font-size:1.05rem;font-weight:700;color:#8e7046;margin:0 0 .6rem!important}.elite-tier-rango span{font-weight:400;font-size:.88rem;color:#6d6254}
+.elite-tier-desc{min-height:55px;color:#746858;line-height:1.65;margin:0 0 1.3rem!important}
+.elite-tier .lista-beneficios{list-style:none;margin:0 0 1.8rem!important;padding:0!important;line-height:1.9!important;color:#42372b}
+.elite-tier .lista-beneficios li{padding:.42rem 0;border-bottom:1px solid #b9a98e4a}
+.elite-tier .lista-beneficios li:before{content:"✦";color:#ad8549;margin-right:12px}
+.elite-tier-link{margin-top:auto;padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #b9a98e;color:#4b3821;text-decoration:none;font-weight:750;letter-spacing:.03em}
+.elite-tier-link span{font-size:1.25rem;transition:transform .2s}.elite-tier-link:hover span{transform:translate(3px,-3px)}
+.elite-tier--medio{background:linear-gradient(150deg,#d9c39e,#f1e5d2)!important;border-color:#b99762!important}
+.elite-tier--vip{position:relative;background:linear-gradient(145deg,#242019,#171512 60%,#3b3021)!important;color:#f7f0e5!important;border:1px solid #c8a56b!important;box-shadow:0 26px 70px #b68a4320!important}
+.elite-tier--vip:before{content:"";position:absolute;inset:8px;border:1px solid #c8a56b30;border-radius:12px;pointer-events:none}
+.elite-tier--vip h3{color:#e4c17e!important;font-size:clamp(2.3rem,3.3vw,3rem)!important}
+.elite-tier--vip .elite-tier__numero{color:#d7b574!important}.elite-tier--vip .elite-tier-icon{color:#e4c17e;border-color:#c8a56b;background:#c8a56b12}
+.elite-tier-badge{align-self:flex-start;border:1px solid #c8a56b;background:#c8a56b18;color:#e5c783;padding:.45rem .7rem;border-radius:99px;font-size:.62rem;font-weight:800;letter-spacing:.13em;margin-bottom:.5rem}
+.elite-tier--vip .elite-tier-rango{color:#e2c17d}.elite-tier--vip .elite-tier-rango span,.elite-tier--vip .elite-tier-desc{color:#c4b8a6}
+.elite-tier--vip .lista-beneficios{color:#e6ddcf!important}.elite-tier--vip .lista-beneficios li{border-color:#ffffff20}.elite-tier--vip .lista-beneficios li:before{color:#e2c17d!important}
+.elite-tier--vip .elite-tier-link{color:#e2c17d;border-color:#ffffff30}
+@media(max-width:950px){.elite-tier-grid{grid-template-columns:1fr 1fr!important}.elite-tier--vip{grid-column:1/-1}}
+@media(max-width:620px){.elite-tier-grid{grid-template-columns:1fr!important}.elite-tier--vip{grid-column:auto}.elite-tier{min-height:0}.elite-tier-desc{min-height:0}}

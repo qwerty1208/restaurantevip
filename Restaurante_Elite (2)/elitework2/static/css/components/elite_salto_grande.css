@@ -1,0 +1,220 @@
+/* Restaurante Élite — salto visual 2.0 */
+:root{--elite-gold:#c7a56a;--elite-gold-light:#e9d4a7;--elite-ink:#0a0b0c;--elite-soft:#f3eee5}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(188,145,74,.08),transparent 45%),var(--color-fondo, #0b0b0b);}
+.header-navegacion-principal{position:sticky!important;top:0;z-index:80;backdrop-filter:blur(18px);background:rgba(10,10,10,.84)!important;border-bottom:1px solid rgba(201,166,108,.16)!important;box-shadow:0 10px 35px rgba(0,0,0,.15)}
+.header-titulo-marca{letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--elite-gold-light)!important}
+.header-enlace-navegacion{transition:color .25s,background .25s,transform .25s!important}.header-enlace-navegacion:hover{color:var(--elite-gold-light)!important;transform:translateY(-1px)}
+.elite-hero{min-height:min(820px,90vh);padding:clamp(40px,7vw,110px) clamp(20px,7vw,100px)!important;gap:clamp(30px,6vw,90px)!important;position:relative;overflow:hidden}
+.elite-hero:before{content:"";position:absolute;left:-18%;top:0;width:45vw;height:45vw;border-radius:50%;background:radial-gradient(circle,rgba(198,161,103,.10),transparent 68%);pointer-events:none}
+.elite-hero__contenido{position:relative;z-index:2;max-width:660px}.elite-kicker{letter-spacing:.19em!important;font-size:.74rem!important;text-transform:uppercase;color:var(--elite-gold-light)!important}
+.elite-hero h1{font-size:clamp(3.4rem,8vw,7.6rem)!important;line-height:.98!important;letter-spacing:-.055em!important;text-wrap:balance}.elite-hero h1 em,.elite-about h2 em,.elite-experiencia-extra h2 em{color:var(--elite-gold-light);font-family:Georgia,serif;font-weight:400}
+.elite-hero__texto{font-size:1.06rem!important;line-height:1.9!important;max-width:490px;color:rgba(255,255,255,.68)!important}
+.elite-hero__visual{border-radius:6px!important;overflow:hidden!important;box-shadow:0 35px 90px rgba(0,0,0,.5),0 0 0 1px rgba(205,172,119,.18)!important;isolation:isolate}.elite-hero__visual img{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)!important}.elite-hero__visual:hover img{transform:scale(1.045)}
+.elite-hero__sello{border:1px solid rgba(218,189,137,.65)!important;background:rgba(8,8,8,.6)!important;backdrop-filter:blur(8px)}
+.elite-hero__datos{border-top:1px solid rgba(198,161,103,.25)!important;padding-top:25px!important}.elite-hero__datos strong{color:var(--elite-gold-light)!important;font-size:2rem!important}.elite-hero__datos span{color:rgba(255,255,255,.55)!important;letter-spacing:.07em}
+.elite-cinta{border-block:1px solid rgba(198,161,103,.2)!important;background:linear-gradient(90deg,#121212,#1b1711,#121212)!important;color:var(--elite-gold-light)!important;letter-spacing:.2em!important;padding-block:18px!important}
+.seccion__encabezado h2,.elite-about h2,.elite-cta h2{font-size:clamp(2.1rem,4vw,4.3rem)!important;letter-spacing:-.035em!important;line-height:1.12!important}.seccion__encabezado p:not(.etiqueta){color:rgba(255,255,255,.58)!important}.etiqueta{letter-spacing:.19em!important;text-transform:uppercase!important;color:var(--elite-gold)!important;font-size:.72rem!important}
+.elite-menu,.elite-membresias,.elite-galeria,.elite-servicios,.elite-opiniones{padding-block:clamp(65px,9vw,125px)!important}.body-rejilla-platillos{gap:24px!important}
+.body-tarjeta{border:1px solid rgba(198,161,103,.16)!important;border-radius:12px!important;box-shadow:0 15px 45px rgba(0,0,0,.12)!important;transition:transform .35s,box-shadow .35s,border-color .35s!important}.body-tarjeta:hover{transform:translateY(-5px);border-color:rgba(198,161,103,.42)!important;box-shadow:0 24px 55px rgba(0,0,0,.25)!important}
+.elite-tier{position:relative;overflow:hidden;border-radius:15px!important;padding:clamp(24px,3vw,38px)!important;min-height:410px;transition:transform .35s,box-shadow .35s!important}.elite-tier:after{content:"";position:absolute;width:250px;height:250px;right:-100px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,104,.12),transparent 68%);pointer-events:none}.elite-tier:hover{transform:translateY(-8px)!important}.elite-tier--esencial{border-color:rgba(255,255,255,.12)!important}.elite-tier--medio{border-color:rgba(198,161,103,.35)!important}.elite-tier--vip{border:1px solid rgba(222,185,116,.65)!important;box-shadow:0 0 45px rgba(183,138,68,.11),inset 0 0 30px rgba(183,138,68,.04)!important}.elite-tier--vip:hover{box-shadow:0 0 55px rgba(183,138,68,.18)!important}.elite-tier h3{font-size:2.5rem!important;letter-spacing:-.04em!important}.elite-tier-rango{color:var(--elite-gold-light)!important}.elite-tier-icon{color:var(--elite-gold-light)!important}.elite-tier-badge{background:linear-gradient(90deg,#b58b4c,#e3c88d)!important;color:#17120a!important;letter-spacing:.12em!important;border-radius:999px!important;padding:7px 12px!important;font-size:.65rem!important}.elite-tier-link,.elite-link-lujo{display:inline-flex;align-items:center;gap:14px;color:var(--elite-gold-light)!important;text-decoration:none!important;border-bottom:1px solid rgba(198,161,103,.45);padding:12px 0;letter-spacing:.08em;font-size:.84rem;transition:gap .2s}.elite-tier-link:hover,.elite-link-lujo:hover{gap:22px}
+.elite-about{gap:clamp(30px,7vw,100px)!important;padding:clamp(60px,9vw,120px)!important}.elite-about__foto{border-radius:10px!important;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.3)}.elite-about__foto img{transition:transform .8s}.elite-about__foto:hover img{transform:scale(1.04)}.elite-about__contenido>p:not(.etiqueta){line-height:1.9;color:rgba(255,255,255,.67)}
+.elite-experiencia-extra{margin:0 auto;max-width:1400px;padding:clamp(55px,8vw,105px) clamp(22px,7vw,100px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(35px,8vw,100px);align-items:center;background:linear-gradient(135deg,#13110e,#0c0c0c 70%);border-block:1px solid rgba(198,161,103,.17)}.elite-experiencia-extra h2{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.04em}.elite-experiencia-extra__copy>p:not(.etiqueta){line-height:1.85;max-width:520px;color:rgba(255,255,255,.62)}.elite-experiencia-extra__panel{position:relative;padding:18px 0}.elite-experiencia-extra__line{position:absolute;left:26px;top:30px;bottom:30px;width:1px;background:linear-gradient(var(--elite-gold),transparent)}.elite-experiencia-extra__item{display:flex;gap:28px;padding:23px 0;position:relative}.elite-experiencia-extra__item>span{width:53px;height:53px;display:grid;place-items:center;border:1px solid rgba(198,161,103,.4);border-radius:50%;background:#12110f;color:var(--elite-gold-light);flex-shrink:0}.elite-experiencia-extra__item div{display:flex;flex-direction:column;gap:7px}.elite-experiencia-extra__item strong{font-size:1.05rem;font-weight:500}.elite-experiencia-extra__item small{color:rgba(255,255,255,.52);font-size:.88rem}
+.galeria{gap:12px!important}.galeria__foto{border-radius:7px!important;overflow:hidden!important}.galeria__foto img{transition:transform .65s!important}.galeria__foto:hover img{transform:scale(1.07)}.servicio{border-radius:10px!important;overflow:hidden!important;border:1px solid rgba(198,161,103,.12)!important}.servicio img{transition:transform .6s!important}.servicio:hover img{transform:scale(1.04)}
+.opinion{border:1px solid rgba(198,161,103,.16)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent)!important;padding:28px!important}.estrellas{color:var(--elite-gold-light)!important;letter-spacing:.15em}.opinion p{line-height:1.8;color:rgba(255,255,255,.7)}
+.elite-cta{padding:clamp(60px,9vw,115px) 22px!important;background:radial-gradient(ellipse at 50% 0,rgba(188,145,74,.13),transparent 65%),#0d0d0d!important;border-top:1px solid rgba(198,161,103,.2)!important}.elite-cta h2{max-width:850px;margin-inline:auto}.elite-cta>p:not(.etiqueta){color:rgba(255,255,255,.6)}
+button,boton-reutilizable{transition:transform .2s,filter .2s!important}button:hover{filter:brightness(1.08)}
+/* Panel staff: modernización visual transversal sin modificar sus controladores */
+.panel{min-height:100vh;background:radial-gradient(ellipse at 100% 0,rgba(188,145,74,.08),transparent 40%),#0b0c0d!important}.panel-lateral{background:rgba(12,12,12,.96)!important;border-right:1px solid rgba(198,161,103,.18)!important;backdrop-filter:blur(14px)}.panel-lateral .header-titulo-marca{margin-bottom:24px}.panel-enlace{border-radius:9px!important;transition:background .2s,color .2s,transform .2s!important}.panel-enlace:hover{transform:translateX(3px)}.panel-enlace--activo{background:rgba(198,161,103,.13)!important;color:var(--elite-gold-light)!important;border:1px solid rgba(198,161,103,.25)!important}.panel-contenido{padding:clamp(18px,4vw,48px)!important}.panel-contenido .body-tarjeta{background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))!important}.body-tabla-contenedor{border-radius:10px;overflow:auto}.body-tabla th{color:var(--elite-gold-light)!important;letter-spacing:.07em;text-transform:uppercase;font-size:.76rem}.body-tabla tr:hover{background:rgba(198,161,103,.06)!important}
+@media(max-width:850px){.elite-experiencia-extra{grid-template-columns:1fr}.elite-hero{min-height:auto}.elite-hero__datos{gap:15px!important}.elite-tier{min-height:unset}.elite-about{padding-inline:22px!important}}
+@media(max-width:560px){.elite-hero h1{font-size:clamp(3rem,15vw,4.4rem)!important}.elite-hero__datos{display:grid!important;grid-template-columns:1fr 1fr!important}.elite-hero__datos>div:last-child{grid-column:1/-1}.elite-experiencia-extra__item{gap:18px}.header-navegacion-principal{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Correccion de contraste: testimonios, texto y cards sobre fondos claros */
+.elite-opiniones .opinion, .elite-opiniones article, .opinion { background:#fffdf8!important; color:#28231c!important; border-color:#e1d4bf!important; }
+.elite-opiniones .opinion p, .opinion p { color:#51483d!important; opacity:1!important; }
+.elite-opiniones .opinion h3, .opinion h3 { color:#946d35!important; }
+.elite-opiniones .opinion *, .opinion * { text-shadow:none!important; }
+.elite-opiniones .estrellas, .opinion .estrellas { color:#ad8545!important; }
+/* Contraste para encabezados y texto de secciones de fondo claro */
+body:has(.elite-hero) .seccion__encabezado h1, body:has(.elite-hero) .seccion__encabezado h2, body:has(.elite-hero) .elite-galeria h2, body:has(.elite-hero) .elite-servicios h2 { color:#211d18!important; }
+body:has(.elite-hero) .elite-galeria .seccion__encabezado p:not(.etiqueta), body:has(.elite-hero) .elite-servicios .seccion__encabezado p:not(.etiqueta) { color:#655b4d!important; }
+/* Reemplazo de imagen fallida */
+.tarjeta__imagen--respaldo { min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:linear-gradient(135deg,#f3e8d5,#d8c4a0);color:#6d512c;font-size:4rem; }
+.tarjeta__imagen--respaldo small { font:600 .85rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase; }
+
+/* Carrito JS de productos */
+#elite-cart{position:fixed;right:22px;bottom:22px;z-index:9999;font-family:inherit}.elite-cart-toggle{border:0;border-radius:999px;padding:15px 20px;background:linear-gradient(135deg,#b8955b,#e0c58e);color:#21180c;font-weight:800;box-shadow:0 12px 32px #0004;cursor:pointer}.elite-cart-panel{position:absolute;bottom:65px;right:0;width:min(370px,calc(100vw - 32px));max-height:70vh;overflow:auto;border:1px solid #b8955b;border-radius:18px;background:#161513;color:#f5eee2;box-shadow:0 24px 60px #0008;padding:18px}.elite-cart-panel[hidden]{display:none}.elite-cart-panel header{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem}.elite-cart-close{background:none;color:inherit;border:0;font-size:1.6rem;cursor:pointer}.elite-cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff18;padding:12px 0}.elite-cart-row small{display:block;color:#c4b7a3;margin-top:4px}.elite-cart-actions{display:flex;align-items:center;gap:6px}.elite-cart-actions button{border:1px solid #b8955b;background:#28231c;color:#f2dfba;border-radius:8px;padding:4px 9px;cursor:pointer}.elite-cart-panel footer{display:grid;gap:12px;padding-top:14px}.elite-cart-clear{background:#b8955b;border:0;border-radius:9px;padding:10px;font-weight:700;cursor:pointer}.elite-cart-panel footer small{color:#b8ad9d;line-height:1.4}.elite-cart-toast{position:absolute;right:0;bottom:68px;background:#201b14;color:#f0d5a1;padding:10px 16px;border-radius:10px;border:1px solid #b8955b;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;white-space:nowrap}.elite-cart-toast.visible{opacity:1;transform:translateY(0)}@media(max-width:600px){#elite-cart{right:12px;bottom:12px}.elite-cart-panel{right:-3px}}
+/* 3.0: acciones del carrito */
+#elite-cart .elite-cart-checkout{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:linear-gradient(120deg,#a9844c,#e4c58d);color:#21180c;font-weight:800;cursor:pointer}
+#elite-cart .elite-cart-checkout:hover{filter:brightness(1.06);transform:translateY(-1px)}
+/* === REFINAMIENTO VISUAL: RITUAL, FILOSOFÍA, MEMBRESÍAS Y CIERRE === */
+
+/* 1. El Ritual Élite: título dorado y textos legibles sobre fondo oscuro */
+.elite-experiencia-extra {
+  background: linear-gradient(135deg, #171410, #0d0c0a 72%) !important;
+  color: #f4ede0 !important;
+  border-block: 1px solid rgba(201, 166, 108, 0.22) !important;
+}
+.elite-experiencia-extra h2,
+.elite-experiencia-extra h2 em {
+  color: #e2bf7d !important;
+}
+.elite-experiencia-extra__copy > p:not(.etiqueta) {
+  color: #cfc5b6 !important;
+}
+.elite-experiencia-extra__item strong {
+  color: #f5ede0 !important;
+}
+.elite-experiencia-extra__item small {
+  color: #b8ae9f !important;
+}
+
+/* 2. Nuestra filosofía: contraste alto y consistente */
+.elite-about {
+  background: #1d1a16 !important;
+  color: #f6efe2 !important;
+}
+.elite-about h2 {
+  color: #f6efe2 !important;
+}
+.elite-about h2 em {
+  color: #e2bf7d !important;
+}
+.elite-about__contenido > p:not(.etiqueta) {
+  color: #d2c8b8 !important;
+}
+.elite-about__firma {
+  color: #e2bf7d !important;
+  border-top-color: rgba(217, 189, 130, 0.28) !important;
+}
+.elite-about__firma span {
+  color: #b7ad9e !important;
+}
+
+/* 3. Membresías: título principal bien contrastado */
+.elite-membresias {
+  background: radial-gradient(ellipse at 50% 0%, #2c2317 0%, #14120f 60%) !important;
+  color: #f6efe2 !important;
+}
+.elite-membresias .seccion__encabezado h2 {
+  color: #e5c382 !important;
+}
+.elite-membresias .seccion__encabezado > p:last-child {
+  color: #c8beb0 !important;
+}
+
+/* 4. Últimas secciones (Servicios, Opiniones, CTA) sin fondos blancos duros */
+.elite-servicios .servicio,
+.elite-opiniones .opinion {
+  background: linear-gradient(160deg, #1b1814, #12100d) !important;
+  color: #f3ece0 !important;
+  border: 1px solid rgba(201, 166, 108, 0.22) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28) !important;
+}
+.elite-servicios .servicio h3,
+.elite-opiniones .opinion h3 {
+  color: #e2bf7d !important;
+}
+.elite-servicios .servicio p,
+.elite-opiniones .opinion p {
+  color: #cbc1b2 !important;
+}
+.elite-cta {
+  background: linear-gradient(180deg, #191612, #0d0c0a) !important;
+  color: #f6efe2 !important;
+  border-top: 1px solid rgba(201, 166, 108, 0.25) !important;
+}
+.elite-cta h2 {
+  color: #e5c382 !important;
+}
+.elite-cta > p:not(.etiqueta) {
+  color: #c8beb0 !important;
+}
+
+/* Botones / enlaces de acción dentro de las secciones oscuras */
+.elite-cta boton-reutilizable,
+.elite-cta a,
+.elite-cta button,
+.elite-experiencia-extra .elite-link-lujo {
+  color: #e5c382 !important;
+}
+
+/* 5. Respaldo visual para platillos sin imagen en Favoritos de la casa */
+.tarjeta__imagen--respaldo {
+  min-height: 240px;
+  background: linear-gradient(135deg, #241f18, #151310) !important;
+  color: #dfc082 !important;
+  border-bottom: 1px solid rgba(201, 166, 108, 0.2);
+}
+
+body:has(.elite-hero) section.elite-membresias .seccion__encabezado h2 {
+  color: #e5c382 !important;
+}
+
+body:has(.elite-hero) section.elite-experiencia-extra h2,
+body:has(.elite-hero) section.elite-experiencia-extra h2 em {
+  color: #e2bf7d !important;
+}
+
+/* Encabezado de Carta completa (/menu): contraste claro y sin marca de agua invasiva */
+body:not(:has(.elite-hero)) .seccion__encabezado::before,
+.seccion__encabezado::before {
+  opacity: 0.35;
+}
+
+.seccion__encabezado > p:last-child,
+.seccion__encabezado p:not(.etiqueta) {
+  color: #5f5649 !important;
+  opacity: 1 !important;
+}
+
+/* Filosofía: bloque editorial claro y cálido para contrastar con bloques oscuros */
+body:has(.elite-hero) section.elite-about {
+  background: #f2ece0 !important;
+  color: #201c17 !important;
+}
+body:has(.elite-hero) section.elite-about h2 {
+  color: #1e1a15 !important;
+}
+body:has(.elite-hero) section.elite-about h2 em {
+  color: #9e763b !important;
+}
+body:has(.elite-hero) section.elite-about__contenido > p:not(.etiqueta),
+body:has(.elite-hero) section.elite-about .elite-about__contenido > p:not(.etiqueta) {
+  color: #5c5347 !important;
+}
+body:has(.elite-hero) section.elite-about .elite-about__firma {
+  color: #8f6930 !important;
+  border-top-color: rgba(158, 118, 59, 0.3) !important;
+}
+body:has(.elite-hero) section.elite-about .elite-about__firma span {
+  color: #6e6456 !important;
+}
+
+/* Opiniones: estilo de cita editorial limpia (sin caja ni borde pesada) */
+body:has(.elite-hero) section.seccion.elite-opiniones {
+  background: #ebe3d5 !important;
+}
+body:has(.elite-hero) section.seccion.elite-opiniones .opinion {
+  background: transparent !important;
+  border: none !important;
+  border-top: 2px solid #b58d4d !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1.5rem 0.5rem 0 !important;
+}
+body:has(.elite-hero) section.seccion.elite-opiniones .opinion:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+body:has(.elite-hero) section.seccion.elite-opiniones .opinion p {
+  font-family: Georgia, serif !important;
+  font-style: italic;
+  color: #2b251e !important;
+}
+body:has(.elite-hero) section.seccion.elite-opiniones .opinion h3 {
+  color: #8f6930 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

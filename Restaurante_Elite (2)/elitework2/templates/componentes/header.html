@@ -1,0 +1,21 @@
+<nav class="header-navegacion-principal">
+    <a href="/" class="header-titulo-marca">{{ marca }}</a>
+    <div class="header-enlaces">
+        <a href="/" class="header-enlace-navegacion">Inicio</a>
+        <a href="/menu" class="header-enlace-navegacion">Menú</a>
+        <a href="#servicios" class="header-enlace-navegacion" data-modal-abrir="modal-servicios">Servicios</a>
+        <a href="#opiniones" class="header-enlace-navegacion" data-modal-abrir="modal-opiniones">Opiniones</a>
+        {% if usuario and puede(usuario.nombre_rol, "inicio") %}
+        <a href="/panel" class="header-enlace-navegacion">Panel</a>
+        {% elif usuario %}
+        <a href="/mi-cuenta" class="header-enlace-navegacion">Mi cuenta</a>
+        <a href="/reservaciones/nueva" class="header-enlace-navegacion">Reservar</a>
+        {% endif %}
+        {% if usuario %}
+        <form method="post" action="/logout"><button class="enlace-boton header-enlace-navegacion header-enlace-navegacion--destacado">Cerrar sesión</button></form>
+        {% else %}
+        <a href="/login" class="header-enlace-navegacion">Iniciar sesión</a>
+        <a href="/registro" class="header-enlace-navegacion header-enlace-navegacion--destacado">Crear cuenta</a>
+        {% endif %}
+    </div>
+</nav>

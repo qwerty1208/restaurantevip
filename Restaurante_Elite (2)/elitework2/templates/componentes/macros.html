@@ -1,0 +1,63 @@
+{# Macros compartidos. Uso: {% from "componentes/macros.html" import insignia, stat %} #}
+
+{% macro insignia(texto) -%}
+{% set clase = {"pendiente": "aviso", "confirmada": "info", "completada": "exito", "cancelada": "peligro",
+                "ACTIVA": "exito", "POR VENCER": "aviso", "VENCIDA": "peligro"}.get(texto, "") -%}
+<span class="insignia{% if clase %} insignia--{{ clase }}{% endif %}">{{ texto }}</span>
+{%- endmacro %}
+
+{% macro stat(etiqueta, valor, variante="") -%}
+<div class="body-stat{% if variante %} body-stat--{{ variante }}{% endif %}">
+    <span class="body-stat__etiqueta">{{ etiqueta }}</span>
+    <strong class="body-stat__valor">{{ valor }}</strong>
+</div>
+{%- endmacro %}
+
+{# Insignia de color según el rol del usuario #}
+{% macro insignia_rol(rol) -%}
+<span class="insignia insignia--{{ {"admin": "dorado", "chef": "info", "mesero": "aviso"}.get(rol, "") }}">{{ etiqueta_rol(rol) }}</span>
+{%- endmacro %}
+
+{# Encabezado de página. Si se usa con {% call %}, el contenido va a la derecha (botones). #}
+{% macro cabecera(titulo, descripcion="", etiqueta="Administración") -%}
+<header class="body-cabecera">
+    <div>
+        <span class="body-cabecera__etiqueta">{{ etiqueta }}</span>
+        <h1>{{ titulo }}</h1>
+        {% if descripcion %}<p class="body-texto-mutado">{{ descripcion }}</p>{% endif %}
+    </div>
+    {% if caller is defined %}<div class="body-acciones">{{ caller() }}</div>{% endif %}
+</header>
+{%- endmacro %}
+
+{# Campo de formulario. Atributos extra: campo("clave", "Etiqueta", "password", minlength=8) #}
+{% macro campo(nombre, etiqueta, tipo="text", valor="", requerido=true) -%}
+<div class="body-campo-entrada">
+    <label for="{{ nombre }}">{{ etiqueta }}{% if not requerido %} <span class="body-texto-mutado">(opcional)</span>{% endif %}</label>
+    <input id="{{ nombre }}" name="{{ nombre }}" type="{{ tipo }}" value="{{ '' if valor is none else valor }}"{% if requerido %} required{% endif %}
+        {%- for atributo, contenido in kwargs.items() %} {{ atributo }}="{{ contenido }}"{% endfor %}>
+</div>
+{%- endmacro %}
+
+{# Formulario de búsqueda + filtro opcional por estado #}
+{% macro filtros(url, buscar, estado="", opciones=None) -%}
+<form method="get" action="{{ url }}" class="body-filtros">
+    <input type="search" name="buscar" value="{{ buscar }}" placeholder="Buscar por nombre">
+    {% if opciones %}
+    <select name="estado">
+        {% for valor, texto in opciones %}<option value="{{ valor }}"{% if valor == estado %} selected{% endif %}>{{ texto }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <boton-reutilizable texto="Filtrar"></boton-reutilizable>
+</form>
+{%- endmacro %}
+
+{# Formulario de una sola acción (POST). Con {% call %} se pueden añadir campos antes del botón. #}
+{% macro accion(url, texto, tipo="primario", confirmar="") -%}
+<form method="post" action="{{ url }}">
+    {% if caller is defined %}{{ caller() }}{% endif %}
+    <boton-reutilizable texto="{{ texto }}" tipo="{{ tipo }}" tamano="chico"{% if confirmar %} confirmar="{{ confirmar }}"{% endif %}></boton-reutilizable>
+</form>
+{%- endmacro %}
+
+{% set OPCIONES_MEMBRESIA = [("", "Todas"), ("activas", "Activas"), ("por_vencer", "Por vencer"), ("vencidas", "Vencidas")] %}
